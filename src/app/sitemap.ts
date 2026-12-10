@@ -1,7 +1,6 @@
 import type { MetadataRoute } from 'next';
 import { allPortfolioItems } from '@/data/portfolioData';
-
-const SITE_URL = 'https://www.piumad.co.kr';
+import { SITE_URL } from '@/data/siteInfo';
 
 export default function sitemap(): MetadataRoute.Sitemap {
     const pages = ['', '/about', '/portfolio', '/print-guide'].map((path) => ({

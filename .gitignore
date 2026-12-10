@@ -41,3 +41,6 @@ next-env.d.ts
 /design-src/
 *.ai
 ~ai-*.tmp
+
+# 썸네일 (dev/build 때 scripts/optimize-images.mjs 가 자동 생성)
+/public/_thumbs/

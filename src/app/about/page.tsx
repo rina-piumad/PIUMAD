@@ -5,6 +5,7 @@
 
 import Link from 'next/link';
 import { Layout } from '@/components/layout';
+import { siteInfo } from '@/data/siteInfo';
 import styles from './page.module.css';
 
 export default function AboutPage() {
@@ -225,22 +226,22 @@ export default function AboutPage() {
                             <span className={styles.contactIcon}>📞</span>
                             <div>
                                 <h4>전화 / 문자</h4>
-                                <a href="tel:010-6314-1261">010-6314-1261</a>
+                                <a href={`tel:${siteInfo.phone}`}>{siteInfo.phone}</a>
                             </div>
                         </div>
                         <div className={styles.contactItem}>
                             <span className={styles.contactIcon}>📧</span>
                             <div>
                                 <h4>이메일</h4>
-                                <a href="mailto:pium0711@naver.com">pium0711@naver.com</a>
+                                <a href={`mailto:${siteInfo.email}`}>{siteInfo.email}</a>
                             </div>
                         </div>
                         <div className={styles.contactItem}>
                             <span className={styles.contactIcon}>📸</span>
                             <div>
                                 <h4>인스타그램</h4>
-                                <a href="https://www.instagram.com/pium.design/" target="_blank" rel="noopener noreferrer">
-                                    @pium.design
+                                <a href={siteInfo.instagram} target="_blank" rel="noopener noreferrer">
+                                    {siteInfo.instagramHandle}
                                 </a>
                             </div>
                         </div>
@@ -262,7 +263,7 @@ export default function AboutPage() {
                         <Link href="/portfolio" className={styles.ctaButtonSecondary}>
                             포트폴리오 보기
                         </Link>
-                        <a href="https://www.instagram.com/pium.design/" className={styles.ctaButtonPrimary} target="_blank" rel="noopener noreferrer">
+                        <a href={siteInfo.instagram} className={styles.ctaButtonPrimary} target="_blank" rel="noopener noreferrer">
                             📸 인스타그램 DM
                         </a>
                     </div>

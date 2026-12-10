@@ -5,10 +5,17 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import { Layout } from '@/components/layout';
+import ThumbImage from '@/components/ui/ThumbImage';
 import styles from './page.module.css';
 import { allPortfolioItems } from '@/data/portfolioData';
+import { siteInfo } from '@/data/siteInfo';
+
+const paperOptions = [
+    { id: 'normal', name: '일반용지 500매', price: 30000 },
+    { id: 'premium', name: '수입용지 200매', price: 30000 },
+];
 
 export default function PortfolioDetailPage() {
     const params = useParams();
@@ -17,11 +24,6 @@ export default function PortfolioDetailPage() {
 
     // E-commerce state for namecards
     const [selectedOptions, setSelectedOptions] = useState<{ id: string, name: string, price: number, quantity: number }[]>([]);
-
-    const paperOptions = [
-        { id: 'normal', name: '일반용지 500매', price: 30000 },
-        { id: 'premium', name: '수입용지 200매', price: 30000 },
-    ];
 
     const handleAddOption = (option: typeof paperOptions[0]) => {
         const existing = selectedOptions.find(o => o.id === option.id);
@@ -34,7 +36,7 @@ export default function PortfolioDetailPage() {
 
     // 제작 의뢰: 카카오톡 채널 상담으로 연결 (사이트 전체 주문/상담 창구와 동일)
     const handleOrder = () => {
-        window.open('https://pf.kakao.com/_PrxjdG', '_blank', 'noopener,noreferrer');
+        window.open(siteInfo.kakao, '_blank', 'noopener,noreferrer');
     };
 
     const handleUpdateQuantity = (id: string, delta: number) => {
@@ -54,10 +56,11 @@ export default function PortfolioDetailPage() {
     const totalPrice = selectedOptions.reduce((acc, o) => acc + (o.price * o.quantity), 0);
 
     const id = params.id as string;
-    
-    // 가져온 공통 데이터에서 아이디로 해당 항목 찾기
-    const foundItem = allPortfolioItems.find(item => item.id === id) || allPortfolioItems[0];
-    
+
+    // 가져온 공통 데이터에서 아이디로 해당 항목 찾기 (없는 번호는 404)
+    const foundItem = allPortfolioItems.find(item => item.id === id);
+    if (!foundItem) notFound();
+
     // page.tsx에서 사용하던 형태(images 배열, 상세설명 등)로 데이터 매핑
     const portfolio = {
         ...foundItem,
@@ -125,7 +128,7 @@ export default function PortfolioDetailPage() {
 
                         {portfolio.category === 'namecard' ? (
                             <>
-                                <a href="https://pf.kakao.com/_PrxjdG" target="_blank" rel="noopener noreferrer" className={styles.consultationLink}>
+                                <a href={siteInfo.kakao} target="_blank" rel="noopener noreferrer" className={styles.consultationLink}>
                                     구매전 견적&일정 확인 필수 <span className={styles.consultationHighlight}>[견적 & 일정 실시간 상담하기]</span>
                                 </a>
 
@@ -219,7 +222,7 @@ export default function PortfolioDetailPage() {
                     <div className={styles.relatedGrid}>
                         {relatedItems.map((item) => (
                             <a key={item.id} href={`/portfolio/${item.id}`} className={styles.relatedCard}>
-                                <img src={encodeURI(item.thumbnail)} alt={item.title} className={styles.relatedImage} />
+                                <ThumbImage src={item.thumbnail} alt={item.title} className={styles.relatedImage} />
                                 <p className={styles.relatedCardTitle}>{item.title}</p>
                             </a>
                         ))}
@@ -259,6 +262,8 @@ export default function PortfolioDetailPage() {
                                     src={encodeURI(portfolio.detailImage || portfolio.images[0])}
                                     alt={portfolio.title}
                                     className={styles.detailImage}
+                                    loading="lazy"
+                                    decoding="async"
                                 />
                             </div>
                         </div>
@@ -278,6 +283,8 @@ export default function PortfolioDetailPage() {
                                         src={encodeURI(portfolio.guideImage)}
                                         alt="제작 안내"
                                         className={styles.detailImage}
+                                        loading="lazy"
+                                        decoding="async"
                                     />
                                 </div>
                             )}
@@ -288,7 +295,7 @@ export default function PortfolioDetailPage() {
                             <h3>카카오톡 상담</h3>
                             <p>카카오톡으로 편하게 문의해주세요!</p>
                             <a
-                                href="https://pf.kakao.com/_PrxjdG"
+                                href={siteInfo.kakao}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className={styles.kakaoButton}

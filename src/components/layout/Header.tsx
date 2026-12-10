@@ -6,6 +6,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import styles from './Header.module.css';
+import { siteInfo } from '@/data/siteInfo';
 
 interface NavItem {
     label: string;
@@ -80,12 +81,12 @@ export default function Header({
                                         </div>
                                     </div>
                                     <ul className={styles.dropdownList}>
-                                        <li><a href="https://pf.kakao.com/_PrxjdG" target="_blank" rel="noopener noreferrer">주문조회</a></li>
-                                        <li><a href="https://pf.kakao.com/_PrxjdG" target="_blank" rel="noopener noreferrer">관심상품(0)</a></li>
-                                        <li><a href="https://pf.kakao.com/_PrxjdG" target="_blank" rel="noopener noreferrer">최근 본 상품</a></li>
-                                        <li><a href="https://pf.kakao.com/_PrxjdG" target="_blank" rel="noopener noreferrer">적립금</a></li>
-                                        <li><a href="https://pf.kakao.com/_PrxjdG" target="_blank" rel="noopener noreferrer">예치금</a></li>
-                                        <li><a href="https://pf.kakao.com/_PrxjdG" target="_blank" rel="noopener noreferrer">나의정보</a></li>
+                                        <li><a href={siteInfo.kakao} target="_blank" rel="noopener noreferrer">주문조회</a></li>
+                                        <li><a href={siteInfo.kakao} target="_blank" rel="noopener noreferrer">관심상품(0)</a></li>
+                                        <li><a href={siteInfo.kakao} target="_blank" rel="noopener noreferrer">최근 본 상품</a></li>
+                                        <li><a href={siteInfo.kakao} target="_blank" rel="noopener noreferrer">적립금</a></li>
+                                        <li><a href={siteInfo.kakao} target="_blank" rel="noopener noreferrer">예치금</a></li>
+                                        <li><a href={siteInfo.kakao} target="_blank" rel="noopener noreferrer">나의정보</a></li>
                                     </ul>
                                     <div className={styles.dropdownActions}>
                                         <a href="/login" className={styles.loginBtn}>로그인</a>

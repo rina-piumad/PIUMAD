@@ -5,7 +5,7 @@
 | 항목 | 내용 |
 |------|------|
 | 업종 | 디자인 에이전시 (개인사업자) |
-| 기술 | Next.js 14 + TypeScript + Sanity CMS |
+| 기술 | Next.js 16 + TypeScript (Sanity CMS 예정) |
 | 기간 | 총 8~10주 |
 
 ---
@@ -82,6 +82,7 @@
 - [x] SEO 메타데이터 (페이지별 title/description, Open Graph)
 - [x] 사이트맵 생성 (`/sitemap.xml`, `/robots.txt`)
 - [ ] Google Analytics
+- [x] 이미지 최적화 (원본 PNG→JPG·리사이즈 208MB → 18MB, 목록 썸네일 자동 생성으로 목록 첫 화면 13.9MB → 2.8MB, 빌드 시 이미지 경로 검사) — GUIDE.md "이미지 관리"
 
 ---
 

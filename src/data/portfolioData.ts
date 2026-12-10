@@ -76,7 +76,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '5',
         title: '마사지샵 명함',
-        thumbnail: '/portfolio/명함/스크린샷 2023-09-21 154722.png',
+        thumbnail: '/portfolio/명함/스크린샷 2023-09-21 154722.jpg',
         workType: '명함 디자인',
         client: '야미마사지',
         designer: 'PIUM',
@@ -89,7 +89,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '6',
         title: '심플 비즈니스 명함',
-        thumbnail: '/portfolio/명함/스크린샷 2023-09-21 154730.png',
+        thumbnail: '/portfolio/명함/스크린샷 2023-09-21 154730.jpg',
         workType: '명함 디자인',
         client: '비즈니스',
         designer: 'PIUM',
@@ -102,7 +102,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '7',
         title: '모던 기업 명함',
-        thumbnail: '/portfolio/명함/스크린샷 2023-09-21 154737.png',
+        thumbnail: '/portfolio/명함/스크린샷 2023-09-21 154737.jpg',
         workType: '명함 디자인',
         client: '기업',
         designer: 'PIUM',
@@ -115,7 +115,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '8',
         title: '스타일리시 명함',
-        thumbnail: '/portfolio/명함/스크린샷 2023-09-21 154749.png',
+        thumbnail: '/portfolio/명함/스크린샷 2023-09-21 154749.jpg',
         workType: '명함 디자인',
         client: '개인 클라이언트',
         designer: 'PIUM',
@@ -154,7 +154,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '11',
         title: '프로페셔널 명함',
-        thumbnail: '/portfolio/명함/스크린샷 2023-09-21 154806.png',
+        thumbnail: '/portfolio/명함/스크린샷 2023-09-21 154806.jpg',
         workType: '명함 디자인',
         client: '컨설턴트',
         designer: 'PIUM',
@@ -167,7 +167,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '12',
         title: '클린 명함',
-        thumbnail: '/portfolio/명함/스크린샷 2023-09-21 154811.png',
+        thumbnail: '/portfolio/명함/스크린샷 2023-09-21 154811.jpg',
         workType: '명함 디자인',
         client: '스타트업',
         designer: 'PIUM',
@@ -358,7 +358,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '27',
         title: '전단지 디자인 A',
-        thumbnail: '/portfolio/전단지/스크린샷 2025-12-23 111123.png',
+        thumbnail: '/portfolio/전단지/스크린샷 2025-12-23 111123.jpg',
         workType: '전단지 디자인',
         client: '클라이언트',
         designer: 'PIUM',
@@ -369,7 +369,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '28',
         title: '전단지 디자인 B',
-        thumbnail: '/portfolio/전단지/스크린샷 2025-12-24 212137.png',
+        thumbnail: '/portfolio/전단지/스크린샷 2025-12-24 212137.jpg',
         workType: '전단지 디자인',
         client: '클라이언트',
         designer: 'PIUM',
@@ -380,7 +380,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '29',
         title: '전단지 디자인 C',
-        thumbnail: '/portfolio/전단지/스크린샷 2025-12-24 212150.png',
+        thumbnail: '/portfolio/전단지/스크린샷 2025-12-24 212150.jpg',
         workType: '전단지 디자인',
         client: '클라이언트',
         designer: 'PIUM',
@@ -391,7 +391,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '30',
         title: '전단지 디자인 D',
-        thumbnail: '/portfolio/전단지/스크린샷 2025-12-24 212158.png',
+        thumbnail: '/portfolio/전단지/스크린샷 2025-12-24 212158.jpg',
         workType: '전단지 디자인',
         client: '클라이언트',
         designer: 'PIUM',
@@ -402,7 +402,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '31',
         title: '전단지 디자인 E',
-        thumbnail: '/portfolio/전단지/스크린샷 2025-12-24 212206.png',
+        thumbnail: '/portfolio/전단지/스크린샷 2025-12-24 212206.jpg',
         workType: '전단지 디자인',
         client: '클라이언트',
         designer: 'PIUM',
@@ -413,7 +413,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '32',
         title: '전단지 디자인 F',
-        thumbnail: '/portfolio/전단지/스크린샷 2025-12-24 212222.png',
+        thumbnail: '/portfolio/전단지/스크린샷 2025-12-24 212222.jpg',
         workType: '전단지 디자인',
         client: '클라이언트',
         designer: 'PIUM',
@@ -424,7 +424,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '33',
         title: '전단지 디자인 G',
-        thumbnail: '/portfolio/전단지/스크린샷 2025-12-24 212348.png',
+        thumbnail: '/portfolio/전단지/스크린샷 2025-12-24 212348.jpg',
         workType: '전단지 디자인',
         client: '클라이언트',
         designer: 'PIUM',
@@ -469,7 +469,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '37',
         title: '늘봄오는날 리플렛',
-        thumbnail: '/portfolio/리플렛/늘봄오는날.png',
+        thumbnail: '/portfolio/리플렛/늘봄오는날.jpg',
         workType: '리플렛 디자인',
         client: '클라이언트',
         designer: 'PIUM',
@@ -480,7 +480,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '38',
         title: '다사랑 장애인 거주시설 이용안내',
-        thumbnail: '/portfolio/리플렛/다사랑 장애인 거주시설 이용안내.png',
+        thumbnail: '/portfolio/리플렛/다사랑 장애인 거주시설 이용안내.jpg',
         workType: '리플렛 디자인',
         client: '클라이언트',
         designer: 'PIUM',
@@ -502,7 +502,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '40',
         title: '실감미디어 체험교실 리플렛',
-        thumbnail: '/portfolio/리플렛/실감미디어 체험교실.png',
+        thumbnail: '/portfolio/리플렛/실감미디어 체험교실.jpg',
         workType: '리플렛 디자인',
         client: '클라이언트',
         designer: 'PIUM',
@@ -513,7 +513,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '41',
         title: '일미 급식 리플렛',
-        thumbnail: '/portfolio/리플렛/일미 급식 리플렛.png',
+        thumbnail: '/portfolio/리플렛/일미 급식 리플렛.jpg',
         workType: '리플렛 디자인',
         client: '클라이언트',
         designer: 'PIUM',
@@ -557,7 +557,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '58',
         title: '함께 줍깅 리플렛',
-        thumbnail: '/portfolio/리플렛/함꼐 줍깅.png',
+        thumbnail: '/portfolio/리플렛/함꼐 줍깅.jpg',
         workType: '리플렛 디자인',
         client: '클라이언트',
         designer: 'PIUM',
@@ -569,7 +569,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '45',
         title: '카드뉴스 디자인 A',
-        thumbnail: '/portfolio/카드뉴스/스크린샷 2026-01-05 173250.png',
+        thumbnail: '/portfolio/카드뉴스/스크린샷 2026-01-05 173250.jpg',
         workType: '카드뉴스 디자인',
         client: '클라이언트',
         designer: 'PIUM',
@@ -581,9 +581,9 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '46',
         title: '금천구 아동친화 예산서',
-        thumbnail: '/portfolio/카탈로그/금천구아동친화예산서/스크린샷 2026-01-06 143340.png',
+        thumbnail: '/portfolio/카탈로그/금천구아동친화예산서/스크린샷 2026-01-06 143340.jpg',
         images: [
-            '/portfolio/카탈로그/금천구아동친화예산서/스크린샷 2026-01-06 143340.png',
+            '/portfolio/카탈로그/금천구아동친화예산서/스크린샷 2026-01-06 143340.jpg',
         ],
         workType: '카탈로그 디자인',
         client: '금천구',
@@ -615,9 +615,9 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '48',
         title: '전주동초 카탈로그',
-        thumbnail: '/portfolio/카탈로그/전주동초/스크린샷 2026-01-06 115819.png',
+        thumbnail: '/portfolio/카탈로그/전주동초/스크린샷 2026-01-06 115819.jpg',
         images: [
-            '/portfolio/카탈로그/전주동초/스크린샷 2026-01-06 115819.png',
+            '/portfolio/카탈로그/전주동초/스크린샷 2026-01-06 115819.jpg',
         ],
         workType: '카탈로그 디자인',
         client: '전주동초',
@@ -630,7 +630,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '57',
         title: '63골프친구들 상패',
-        thumbnail: '/portfolio/상패/63골프친구들/화면 캡처 2026-01-08 134204.png',
+        thumbnail: '/portfolio/상패/63골프친구들/화면 캡처 2026-01-08 134204.jpg',
         workType: '상패 디자인',
         client: '63골프친구들',
         designer: 'PIUM',
@@ -669,10 +669,10 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '49',
         title: '소담김밥 네온사인',
-        thumbnail: '/portfolio/SIGN/소담김밥네온.png',
+        thumbnail: '/portfolio/SIGN/소담김밥네온.jpg',
         images: [
-            '/portfolio/SIGN/소담김밥네온.png',
-            '/portfolio/SIGN/소담김밥네온1.png',
+            '/portfolio/SIGN/소담김밥네온.jpg',
+            '/portfolio/SIGN/소담김밥네온1.jpg',
         ],
         workType: 'SIGN 디자인',
         client: '소담김밥',
@@ -687,7 +687,7 @@ export const allPortfolioItems: PortfolioItem[] = [
         thumbnail: '/portfolio/SIGN/용당2동.jpg',
         images: [
             '/portfolio/SIGN/용당2동.jpg',
-            '/portfolio/SIGN/용당2동1.png',
+            '/portfolio/SIGN/용당2동1.jpg',
         ],
         workType: 'SIGN 디자인',
         client: '용당2동',
@@ -699,10 +699,10 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '51',
         title: '청라김밥 사인',
-        thumbnail: '/portfolio/SIGN/청라김밥.png',
+        thumbnail: '/portfolio/SIGN/청라김밥.jpg',
         images: [
-            '/portfolio/SIGN/청라김밥.png',
-            '/portfolio/SIGN/청라김밥1.png',
+            '/portfolio/SIGN/청라김밥.jpg',
+            '/portfolio/SIGN/청라김밥1.jpg',
         ],
         workType: 'SIGN 디자인',
         client: '청라김밥',

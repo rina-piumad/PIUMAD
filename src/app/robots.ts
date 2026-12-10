@@ -1,8 +1,9 @@
 import type { MetadataRoute } from 'next';
+import { SITE_URL } from '@/data/siteInfo';
 
 export default function robots(): MetadataRoute.Robots {
     return {
         rules: { userAgent: '*', allow: '/', disallow: ['/login'] },
-        sitemap: 'https://www.piumad.co.kr/sitemap.xml',
+        sitemap: `${SITE_URL}/sitemap.xml`,
     };
 }

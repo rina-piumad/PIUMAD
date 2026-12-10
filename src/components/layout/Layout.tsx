@@ -8,6 +8,7 @@ import Header from './Header';
 import MobileMenu from './MobileMenu';
 import Footer from './Footer';
 import styles from './Layout.module.css';
+import { siteInfo } from '@/data/siteInfo';
 
 interface LayoutProps {
     children: React.ReactNode;
@@ -17,29 +18,10 @@ const navigation = [
     { label: '홈', href: '/' },
     { label: 'ABOUT', href: '/about' },
     { label: '포트폴리오 •', href: '/portfolio' },
-    { label: '실시간 상담', href: 'https://pf.kakao.com/_PrxjdG' },
+    { label: '실시간 상담', href: siteInfo.kakao },
     { label: '인쇄가이드', href: '/print-guide' },
     { label: '고객센터', href: '#customer-center' },
 ];
-
-const siteInfo = {
-    phone: '010-6314-1261',
-    email: 'pium0711@naver.com',
-    kakao: 'https://pf.kakao.com/_PrxjdG',
-    businessInfo: {
-        company: '피움디자인',
-        ceo: '최성희',
-        businessNumber: '278-75-00348',
-        address: '경기도 화성시 장조4로13',
-        telecom: '2023-경기화성',
-    },
-    bankInfo: {
-        bank: '기업은행',
-        account: '079-145136-01-015',
-        holder: 'CHOI SUNG HEE',
-    },
-    notices: []
-};
 
 export default function Layout({ children }: LayoutProps) {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -74,7 +56,7 @@ export default function Layout({ children }: LayoutProps) {
                 kakao={siteInfo.kakao}
                 businessInfo={siteInfo.businessInfo}
                 bankInfo={siteInfo.bankInfo}
-                notices={siteInfo.notices}
+                notices={[]}
             />
         </div>
     );

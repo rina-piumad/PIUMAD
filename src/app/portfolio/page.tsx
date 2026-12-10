@@ -7,6 +7,7 @@ import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { Layout } from '@/components/layout';
+import ThumbImage from '@/components/ui/ThumbImage';
 import styles from './page.module.css';
 import { allPortfolioItems as sharedPortfolioItems, PortfolioItem } from '@/data/portfolioData';
 
@@ -44,10 +45,11 @@ function CatalogCard({ item, index }: { item: CatalogItem, index?: number }) {
     return (
         <Link href={`/portfolio/${item.id}`} className={styles.portfolioCard} style={{ display: 'block', textDecoration: 'none', color: 'inherit' }}>
             <div className={styles.imageWrapper}>
-                <img
+                <ThumbImage
                     src={images[currentImageIndex]}
                     alt={item.title}
                     className={styles.cardImage}
+                    eager={index !== undefined && index < 3}
                 />
                 {item.isBest && (
                     <span className={styles.bestBadge}>

@@ -1,6 +1,7 @@
 // Portfolio Components - PortfolioCard
 // 포트폴리오 카드 컴포넌트 (100gomidesign.com 스타일)
 
+import ThumbImage from '@/components/ui/ThumbImage';
 import styles from './PortfolioCard.module.css';
 
 interface PortfolioCardProps {
@@ -30,7 +31,7 @@ export default function PortfolioCard({
     return (
         <a href={`/portfolio/${linkSlug}`} className={styles.card}>
             <div className={styles.imageWrapper} style={{ aspectRatio }}>
-                <img src={thumbnail} alt={title} className={styles.image} />
+                <ThumbImage src={thumbnail} alt={title} className={styles.image} />
             </div>
             <div className={styles.content}>
                 <h3 className={styles.title}>{title}</h3>

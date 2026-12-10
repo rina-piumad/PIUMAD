@@ -3,8 +3,8 @@
 
 import type { Metadata } from 'next';
 import '@/styles/globals.css';
+import { SITE_URL } from '@/data/siteInfo';
 
-const SITE_URL = 'https://www.piumad.co.kr';
 const SITE_DESCRIPTION =
     '피움디자인 - 카탈로그·책자, 리플렛, 전단지·포스터, 카드뉴스, 명함, 간판(SIGN), 로고 디자인과 인쇄 제작 전문. 경기도 화성.';
 
