@@ -74,13 +74,13 @@
 
 ---
 
-## Phase 8: 배포 (3일) ⏳ 대기
+## Phase 8: 배포 ✅ 운영 중 (www.piumad.co.kr)
 
-- [ ] Vercel 배포
-- [ ] 도메인 연결
-- [ ] SSL 설정
-- [ ] `SEO` 컴포넌트
-- [ ] 사이트맵 생성
+- [x] Vercel 배포 (GitHub `main` 브랜치 push 시 자동 배포)
+- [x] 도메인 연결 (piumad.co.kr → www.piumad.co.kr)
+- [x] SSL 설정 (Vercel 자동)
+- [x] SEO 메타데이터 (페이지별 title/description, Open Graph)
+- [x] 사이트맵 생성 (`/sitemap.xml`, `/robots.txt`)
 - [ ] Google Analytics
 
 ---

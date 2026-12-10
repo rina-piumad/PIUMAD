@@ -117,14 +117,16 @@ function PortfolioContent() {
     const [activeCategory, setActiveCategory] = useState(initialCategory);
     const [activeSignSubCategory, setActiveSignSubCategory] = useState('all');
 
-    // URL 파라미터 변경 시 카테고리 업데이트
-    useEffect(() => {
-        const categoryParam = searchParams.get('category');
+    // URL 파라미터 변경 시 카테고리 업데이트 (렌더 중 상태 조정 - effect 연쇄 렌더 방지)
+    const categoryParam = searchParams.get('category');
+    const [prevCategoryParam, setPrevCategoryParam] = useState(categoryParam);
+    if (categoryParam !== prevCategoryParam) {
+        setPrevCategoryParam(categoryParam);
         if (categoryParam) {
             setActiveCategory(categoryParam);
             setCurrentPage(1);
         }
-    }, [searchParams]);
+    }
 
     // 카테고리별 필터링
     let filteredItems = activeCategory === 'all'

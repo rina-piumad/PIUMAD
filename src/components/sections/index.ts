@@ -3,5 +3,4 @@
 
 export { default as HeroSlider } from './HeroSlider';
 export { default as PortfolioGrid } from './PortfolioGrid';
-export { default as ContactForm } from './ContactForm';
 export { default as CategoryIcons } from './CategoryIcons';

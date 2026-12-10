@@ -4,14 +4,14 @@
 'use client';
 
 import { useState } from 'react';
-import { useParams, useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { useParams } from 'next/navigation';
 import { Layout } from '@/components/layout';
 import styles from './page.module.css';
 import { allPortfolioItems } from '@/data/portfolioData';
 
 export default function PortfolioDetailPage() {
     const params = useParams();
-    const router = useRouter();
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
     const [activeTab, setActiveTab] = useState('info');
 
@@ -30,6 +30,11 @@ export default function PortfolioDetailPage() {
         } else {
             setSelectedOptions([...selectedOptions, { ...option, quantity: 1 }]);
         }
+    };
+
+    // 제작 의뢰: 카카오톡 채널 상담으로 연결 (사이트 전체 주문/상담 창구와 동일)
+    const handleOrder = () => {
+        window.open('https://pf.kakao.com/_PrxjdG', '_blank', 'noopener,noreferrer');
     };
 
     const handleUpdateQuantity = (id: string, delta: number) => {
@@ -88,7 +93,7 @@ export default function PortfolioDetailPage() {
                         <div className={styles.mainImage}>
                             <button className={styles.navButton} onClick={prevImage}>‹</button>
                             <img
-                                src={portfolio.images[currentImageIndex]}
+                                src={encodeURI(portfolio.images[currentImageIndex])}
                                 alt={portfolio.title}
                                 className={styles.productImage}
                             />
@@ -182,7 +187,7 @@ export default function PortfolioDetailPage() {
                                 <div className={styles.actionButtonsNamecard}>
                                     <button className={styles.wishButton}>☆</button>
                                     <button className={styles.cartButtonNamecard}>장바구니</button>
-                                    <button className={styles.orderButtonNamecard} onClick={() => router.push('/login')}>제작 의뢰하기</button>
+                                    <button className={styles.orderButtonNamecard} onClick={handleOrder}>제작 의뢰하기</button>
                                 </div>
                             </>
                         ) : (
@@ -201,7 +206,7 @@ export default function PortfolioDetailPage() {
 
                                 <div className={styles.actionButtons}>
                                     <button className={styles.cartButton}>장바구니</button>
-                                    <button className={styles.orderButton} onClick={() => router.push('/login')}>제작 의뢰하기</button>
+                                    <button className={styles.orderButton} onClick={handleOrder}>제작 의뢰하기</button>
                                 </div>
                             </>
                         )}
@@ -214,7 +219,7 @@ export default function PortfolioDetailPage() {
                     <div className={styles.relatedGrid}>
                         {relatedItems.map((item) => (
                             <a key={item.id} href={`/portfolio/${item.id}`} className={styles.relatedCard}>
-                                <img src={item.thumbnail} alt={item.title} className={styles.relatedImage} />
+                                <img src={encodeURI(item.thumbnail)} alt={item.title} className={styles.relatedImage} />
                                 <p className={styles.relatedCardTitle}>{item.title}</p>
                             </a>
                         ))}
@@ -251,7 +256,7 @@ export default function PortfolioDetailPage() {
                             <p>{portfolio.description}</p>
                             <div className={styles.detailImageWrapper}>
                                 <img
-                                    src={portfolio.detailImage || portfolio.images[0]}
+                                    src={encodeURI(portfolio.detailImage || portfolio.images[0])}
                                     alt={portfolio.title}
                                     className={styles.detailImage}
                                 />
@@ -270,7 +275,7 @@ export default function PortfolioDetailPage() {
                             {portfolio.guideImage && (
                                 <div className={styles.detailImageWrapper} style={{ marginTop: '2rem' }}>
                                     <img
-                                        src={portfolio.guideImage}
+                                        src={encodeURI(portfolio.guideImage)}
                                         alt="제작 안내"
                                         className={styles.detailImage}
                                     />
@@ -296,7 +301,7 @@ export default function PortfolioDetailPage() {
 
                 {/* 하단 네비게이션 */}
                 <div className={styles.bottomNav}>
-                    <a href="/portfolio" className={styles.listButton}>목록으로</a>
+                    <Link href="/portfolio" className={styles.listButton}>목록으로</Link>
                 </div>
             </div>
         </Layout>

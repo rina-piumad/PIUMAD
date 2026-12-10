@@ -19,8 +19,7 @@ const navigation = [
     { label: '포트폴리오 •', href: '/portfolio' },
     { label: '실시간 상담', href: 'https://pf.kakao.com/_PrxjdG' },
     { label: '인쇄가이드', href: '/print-guide' },
-    { label: '채용', href: '/recruit' },
-    { label: '고객센터', href: '/support' },
+    { label: '고객센터', href: '#customer-center' },
 ];
 
 const siteInfo = {

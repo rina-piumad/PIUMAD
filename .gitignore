@@ -36,3 +36,8 @@ next-env.d.ts
 
 # Ignore Photoshop files
 *.psd
+
+# 디자인 원본/임시 파일 (웹에 공개되지 않도록)
+/design-src/
+*.ai
+~ai-*.tmp

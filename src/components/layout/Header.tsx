@@ -4,6 +4,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import styles from './Header.module.css';
 
 interface NavItem {
@@ -38,10 +39,10 @@ export default function Header({
                 <div className={styles.headerInner}>
                     {/* Left Section (Logo) */}
                     <div className={styles.leftSection}>
-                        <a href="/" className={styles.logo}>
+                        <Link href="/" className={styles.logo}>
                             <img src="/image/pium-logo.png" alt="피움디자인 PIUM DESIGN" />
                             <span>피움디자인</span>
-                        </a>
+                        </Link>
                     </div>
 
                     <div className={styles.rightGroup}>

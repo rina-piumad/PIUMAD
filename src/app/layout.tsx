@@ -4,9 +4,32 @@
 import type { Metadata } from 'next';
 import '@/styles/globals.css';
 
+const SITE_URL = 'https://www.piumad.co.kr';
+const SITE_DESCRIPTION =
+    '피움디자인 - 카탈로그·책자, 리플렛, 전단지·포스터, 카드뉴스, 명함, 간판(SIGN), 로고 디자인과 인쇄 제작 전문. 경기도 화성.';
+
 export const metadata: Metadata = {
-    title: 'PIUM Design Agency',
-    description: '브랜딩, 로고디자인, 네이밍 전문 디자인 에이전시',
+    metadataBase: new URL(SITE_URL),
+    title: {
+        default: '피움디자인 | PIUM DESIGN',
+        template: '%s | 피움디자인',
+    },
+    description: SITE_DESCRIPTION,
+    keywords: ['피움디자인', 'PIUM DESIGN', '카탈로그 디자인', '리플렛', '전단지', '카드뉴스', '명함', '간판 디자인', '로고 디자인', '인쇄', '화성'],
+    alternates: { canonical: '/' },
+    icons: {
+        icon: '/image/pium-logo.png',
+        apple: '/image/pium-logo.png',
+    },
+    openGraph: {
+        type: 'website',
+        locale: 'ko_KR',
+        url: SITE_URL,
+        siteName: '피움디자인',
+        title: '피움디자인 | PIUM DESIGN',
+        description: SITE_DESCRIPTION,
+        images: [{ url: '/main-slides/slide_catalog.jpg', alt: '피움디자인 포트폴리오' }],
+    },
 };
 
 export default function RootLayout({

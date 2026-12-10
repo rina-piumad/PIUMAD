@@ -42,7 +42,7 @@ export default function Footer({
     const currentYear = new Date().getFullYear();
 
     return (
-        <footer className={styles.footer}>
+        <footer id="customer-center" className={styles.footer}>
             <div className={styles.footerInner}>
                 {/* 공지사항 */}
                 <div className={styles.section}>

@@ -3,6 +3,7 @@
 
 'use client';
 
+import Link from 'next/link';
 import { Layout } from '@/components/layout';
 import styles from './page.module.css';
 
@@ -32,7 +33,7 @@ export default function AboutPage() {
                     <div className={styles.introContent}>
                         <h2 className={styles.sectionTitle}>피움디자인을 소개합니다</h2>
                         <p className={styles.introText}>
-                            <strong>PIUM(피움)</strong>은 "꽃이 피다"의 순우리말에서 영감을 받아,
+                            <strong>PIUM(피움)</strong>은 &quot;꽃이 피다&quot;의 순우리말에서 영감을 받아,
                             고객의 브랜드가 아름답게 피어나도록 돕는 디자인 에이전시입니다.
                         </p>
                         <p className={styles.introText}>
@@ -40,7 +41,7 @@ export default function AboutPage() {
                             다양한 인쇄물과 디지털 디자인을 전문으로 합니다.
                         </p>
                         <p className={styles.introText}>
-                            <strong>"디자인 잘해요 피움"</strong> - 고객과의 소통을 최우선으로 생각하며,
+                            <strong>&quot;디자인 잘해요 피움&quot;</strong> - 고객과의 소통을 최우선으로 생각하며,
                             친절하고 전문적인 서비스를 제공합니다.
                         </p>
                     </div>
@@ -258,9 +259,9 @@ export default function AboutPage() {
                     <h2>프로젝트를 시작해 보세요</h2>
                     <p>편하게 문의 주시면 친절히 상담해 드리겠습니다.</p>
                     <div className={styles.ctaButtons}>
-                        <a href="/portfolio" className={styles.ctaButtonSecondary}>
+                        <Link href="/portfolio" className={styles.ctaButtonSecondary}>
                             포트폴리오 보기
-                        </a>
+                        </Link>
                         <a href="https://www.instagram.com/pium.design/" className={styles.ctaButtonPrimary} target="_blank" rel="noopener noreferrer">
                             📸 인스타그램 DM
                         </a>

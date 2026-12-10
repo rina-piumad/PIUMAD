@@ -180,7 +180,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '13',
         title: 'AI 명함 디자인 A',
-        thumbnail: '/portfolio/명함/Gemini_Generated_Image_3zrs5g3zrs5g3zrs.png',
+        thumbnail: '/portfolio/명함/Gemini_Generated_Image_3zrs5g3zrs5g3zrs.jpg',
         workType: '명함 디자인',
         client: 'AI 프로젝트',
         designer: 'PIUM',
@@ -193,7 +193,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '14',
         title: 'AI 명함 디자인 B',
-        thumbnail: '/portfolio/명함/Gemini_Generated_Image_8ugzj38ugzj38ugz.png',
+        thumbnail: '/portfolio/명함/Gemini_Generated_Image_8ugzj38ugzj38ugz.jpg',
         workType: '명함 디자인',
         client: 'AI 프로젝트',
         designer: 'PIUM',
@@ -206,7 +206,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '15',
         title: 'AI 명함 디자인 C',
-        thumbnail: '/portfolio/명함/Gemini_Generated_Image_9vcluc9vcluc9vcl.png',
+        thumbnail: '/portfolio/명함/Gemini_Generated_Image_9vcluc9vcluc9vcl.jpg',
         workType: '명함 디자인',
         client: 'AI 프로젝트',
         designer: 'PIUM',
@@ -219,7 +219,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '16',
         title: 'AI 명함 디자인 D',
-        thumbnail: '/portfolio/명함/Gemini_Generated_Image_d0lfj7d0lfj7d0lf.png',
+        thumbnail: '/portfolio/명함/Gemini_Generated_Image_d0lfj7d0lfj7d0lf.jpg',
         workType: '명함 디자인',
         client: 'AI 프로젝트',
         designer: 'PIUM',
@@ -232,7 +232,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '17',
         title: 'AI 명함 디자인 E',
-        thumbnail: '/portfolio/명함/Gemini_Generated_Image_eueepqeueepqeuee.png',
+        thumbnail: '/portfolio/명함/Gemini_Generated_Image_eueepqeueepqeuee.jpg',
         workType: '명함 디자인',
         client: 'AI 프로젝트',
         designer: 'PIUM',
@@ -245,7 +245,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '18',
         title: 'AI 명함 디자인 F',
-        thumbnail: '/portfolio/명함/Gemini_Generated_Image_77r1q777r1q777r1.png',
+        thumbnail: '/portfolio/명함/Gemini_Generated_Image_77r1q777r1q777r1.jpg',
         workType: '명함 디자인',
         client: 'AI 프로젝트',
         designer: 'PIUM',
@@ -258,7 +258,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '19',
         title: 'AI 명함 디자인 G',
-        thumbnail: '/portfolio/명함/Gemini_Generated_Image_m0307dm0307dm030.png',
+        thumbnail: '/portfolio/명함/Gemini_Generated_Image_m0307dm0307dm030.jpg',
         workType: '명함 디자인',
         client: 'AI 프로젝트',
         designer: 'PIUM',
@@ -271,7 +271,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '20',
         title: 'AI 명함 디자인 H',
-        thumbnail: '/portfolio/명함/Gemini_Generated_Image_mfnsxlmfnsxlmfns.png',
+        thumbnail: '/portfolio/명함/Gemini_Generated_Image_mfnsxlmfnsxlmfns.jpg',
         workType: '명함 디자인',
         client: 'AI 프로젝트',
         designer: 'PIUM',
@@ -284,7 +284,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '21',
         title: 'AI 명함 디자인 I',
-        thumbnail: '/portfolio/명함/Gemini_Generated_Image_oeuop0oeuop0oeuo.png',
+        thumbnail: '/portfolio/명함/Gemini_Generated_Image_oeuop0oeuop0oeuo.jpg',
         workType: '명함 디자인',
         client: 'AI 프로젝트',
         designer: 'PIUM',
@@ -297,7 +297,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '22',
         title: 'AI 명함 디자인 J',
-        thumbnail: '/portfolio/명함/Gemini_Generated_Image_qu3xxbqu3xxbqu3x.png',
+        thumbnail: '/portfolio/명함/Gemini_Generated_Image_qu3xxbqu3xxbqu3x.jpg',
         workType: '명함 디자인',
         client: 'AI 프로젝트',
         designer: 'PIUM',
@@ -310,7 +310,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '23',
         title: 'AI 명함 디자인 K',
-        thumbnail: '/portfolio/명함/Gemini_Generated_Image_vq9p8avq9p8avq9p.png',
+        thumbnail: '/portfolio/명함/Gemini_Generated_Image_vq9p8avq9p8avq9p.jpg',
         workType: '명함 디자인',
         client: 'AI 프로젝트',
         designer: 'PIUM',
@@ -324,7 +324,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '24',
         title: '프리미엄 쇼핑백 디자인',
-        thumbnail: '/portfolio/쇼핑백/Gemini_Generated_Image_3rjg3b3rjg3b3rjg.png',
+        thumbnail: '/portfolio/쇼핑백/Gemini_Generated_Image_3rjg3b3rjg3b3rjg.jpg',
         workType: '홍보물품 디자인',
         client: '기업 클라이언트',
         designer: 'PIUM',
@@ -335,7 +335,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '25',
         title: '모던 쇼핑백 디자인',
-        thumbnail: '/portfolio/쇼핑백/Gemini_Generated_Image_6bmctp6bmctp6bmc.png',
+        thumbnail: '/portfolio/쇼핑백/Gemini_Generated_Image_6bmctp6bmctp6bmc.jpg',
         workType: '홍보물품 디자인',
         client: '브랜드 클라이언트',
         designer: 'PIUM',
@@ -346,7 +346,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '26',
         title: '클래식 쇼핑백 디자인',
-        thumbnail: '/portfolio/쇼핑백/Gemini_Generated_Image_j0mon2j0mon2j0mo.png',
+        thumbnail: '/portfolio/쇼핑백/Gemini_Generated_Image_j0mon2j0mon2j0mo.jpg',
         workType: '홍보물품 디자인',
         client: '리테일 클라이언트',
         designer: 'PIUM',
@@ -436,7 +436,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '34',
         title: '감정노동자 보호 리플렛',
-        thumbnail: '/portfolio/리플렛/감정노동자 보호.png',
+        thumbnail: '/portfolio/리플렛/감정노동자 보호.jpg',
         workType: '리플렛 디자인',
         client: '클라이언트',
         designer: 'PIUM',
@@ -447,7 +447,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '35',
         title: '깨끗하고 안전한 수돗물 리플렛',
-        thumbnail: '/portfolio/리플렛/깨끗하고 안전한 수돗물.png',
+        thumbnail: '/portfolio/리플렛/깨끗하고 안전한 수돗물.jpg',
         workType: '리플렛 디자인',
         client: '클라이언트',
         designer: 'PIUM',
@@ -458,7 +458,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '36',
         title: '녹용 사슴의 신비 리플렛',
-        thumbnail: '/portfolio/리플렛/녹용 사슴의 신비.png',
+        thumbnail: '/portfolio/리플렛/녹용 사슴의 신비.jpg',
         workType: '리플렛 디자인',
         client: '클라이언트',
         designer: 'PIUM',
@@ -491,7 +491,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '39',
         title: '봉담읍둘레길 스토리 발굴',
-        thumbnail: '/portfolio/리플렛/봉담읍둘레길 스토리 발굴.png',
+        thumbnail: '/portfolio/리플렛/봉담읍둘레길 스토리 발굴.jpg',
         workType: '리플렛 디자인',
         client: '클라이언트',
         designer: 'PIUM',
@@ -524,7 +524,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '42',
         title: '전주기전대학 일자리플러스센터',
-        thumbnail: '/portfolio/리플렛/전주기전대학 일자리플러스센터.png',
+        thumbnail: '/portfolio/리플렛/전주기전대학 일자리플러스센터.jpg',
         workType: '리플렛 디자인',
         client: '전주기전대학',
         designer: 'PIUM',
@@ -535,7 +535,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '43',
         title: '전주기전대학 혁신역량캠퍼스',
-        thumbnail: '/portfolio/리플렛/전주기전대학 혁신역량캠퍼스.png',
+        thumbnail: '/portfolio/리플렛/전주기전대학 혁신역량캠퍼스.jpg',
         workType: '리플렛 디자인',
         client: '전주기전대학',
         designer: 'PIUM',
@@ -546,7 +546,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '44',
         title: '창립70주년 리플렛',
-        thumbnail: '/portfolio/리플렛/창립70주년.png',
+        thumbnail: '/portfolio/리플렛/창립70주년.jpg',
         workType: '리플렛 디자인',
         client: '클라이언트',
         designer: 'PIUM',
@@ -596,9 +596,9 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '47',
         title: '기배동 주민총회',
-        thumbnail: '/portfolio/카탈로그/기배동 주민총회/기배동주민총회.png',
+        thumbnail: '/portfolio/카탈로그/기배동 주민총회/기배동주민총회.jpg',
         images: [
-            '/portfolio/카탈로그/기배동 주민총회/기배동주민총회.png',
+            '/portfolio/카탈로그/기배동 주민총회/기배동주민총회.jpg',
             '/portfolio/카탈로그/기배동 주민총회/기배동주민총회1.jpg',
             '/portfolio/카탈로그/기배동 주민총회/기배동주민총회2.jpg',
             '/portfolio/카탈로그/기배동 주민총회/기배동주민총회3.jpg',
@@ -684,9 +684,9 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '50',
         title: '용당2동 사인',
-        thumbnail: '/portfolio/SIGN/용당2동.png',
+        thumbnail: '/portfolio/SIGN/용당2동.jpg',
         images: [
-            '/portfolio/SIGN/용당2동.png',
+            '/portfolio/SIGN/용당2동.jpg',
             '/portfolio/SIGN/용당2동1.png',
         ],
         workType: 'SIGN 디자인',
@@ -714,7 +714,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '52',
         title: '청춘과일 사인',
-        thumbnail: '/portfolio/SIGN/청춘과일.png',
+        thumbnail: '/portfolio/SIGN/청춘과일.jpg',
         workType: 'SIGN 디자인',
         client: '청춘과일',
         designer: 'PIUM',
@@ -725,10 +725,10 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '53',
         title: '통뼈감자탕 사인',
-        thumbnail: '/portfolio/SIGN/통뼈감자탕.png',
+        thumbnail: '/portfolio/SIGN/통뼈감자탕.jpg',
         images: [
-            '/portfolio/SIGN/통뼈감자탕.png',
-            '/portfolio/SIGN/통뼈감자탕1.png',
+            '/portfolio/SIGN/통뼈감자탕.jpg',
+            '/portfolio/SIGN/통뼈감자탕1.jpg',
         ],
         workType: 'SIGN 디자인',
         client: '통뼈감자탕',
@@ -740,7 +740,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '54',
         title: '풍금식당 사인',
-        thumbnail: '/portfolio/SIGN/풍금식당.png',
+        thumbnail: '/portfolio/SIGN/풍금식당.jpg',
         workType: 'SIGN 디자인',
         client: '풍금식당',
         designer: 'PIUM',
