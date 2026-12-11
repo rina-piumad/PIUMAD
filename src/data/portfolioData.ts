@@ -768,19 +768,6 @@ export const allPortfolioItems: PortfolioItem[] = [
     },
 ];
 
-// 최신순 포트폴리오 가져오기 (id가 높을수록 최신)
-export function getLatestPortfolioItems(count: number = 6): PortfolioItem[] {
-    return [...allPortfolioItems]
-        .sort((a, b) => parseInt(b.id) - parseInt(a.id))
-        .slice(0, count);
-}
-
-// 카테고리별 포트폴리오 가져오기
-export function getPortfolioByCategory(category: string): PortfolioItem[] {
-    if (category === 'all') return allPortfolioItems;
-    return allPortfolioItems.filter(item => item.category === category);
-}
-
 // ----- 카테고리와 묶음 (리뉴얼 기획서 7장) -----
 // 건수는 화면에서 데이터로 직접 센다 (고정 숫자를 쓰지 않음).
 

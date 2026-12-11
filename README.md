@@ -28,12 +28,12 @@ Windows에서는 `dev.bat`을 더블클릭해도 됩니다. 자세한 사용법�
 ```
 src/
 ├── app/                 페이지 (메인, about, portfolio, print-guide, login, 404, robots, sitemap)
-├── components/          layout(헤더·푸터·메뉴) · sections · portfolio · common · ui
+├── components/          layout(헤더·푸터·메뉴) · home(메인 구역) · common(카톡·맨 위로·하단 바) · ui
 ├── data/
 │   ├── portfolioData.ts 작업물 목록 (sitemap·상세 페이지 제목도 여기서 만듦)
 │   └── siteInfo.ts      전화·카카오 채널·사업자 정보
 └── styles/globals.css
-public/                  작업물 사진(portfolio/품목별), 메인 슬라이드, 로고
+public/                  작업물 사진(portfolio/품목별), 공유 미리보기 이미지(og), 로고
 scripts/optimize-images.mjs  이미지 변환·썸네일·경로 검사
 ```
 
