@@ -38,7 +38,8 @@ export const metadata: Metadata = {
         siteName: '피움디자인',
         title: '피움디자인 | PIUM DESIGN',
         description: SITE_DESCRIPTION,
-        images: [{ url: '/main-slides/slide_catalog.jpg', alt: '피움디자인 포트폴리오' }],
+        // 공유 미리보기 이미지. 1200×630 새 이미지를 만들기 전까지 기존 슬라이드 사진을 복사해 씀 (기획서 13장 9번)
+        images: [{ url: '/og/og-default.jpg', alt: '피움디자인 포트폴리오' }],
     },
 };
 
