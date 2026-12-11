@@ -724,12 +724,6 @@
     transition: border-color 0.2s, color 0.2s, background 0.2s;
 }
 
-.filterPill sup {
-    font-size: 11px;
-    margin-left: 4px;
-    opacity: 0.7;
-    font-weight: 500;
-}
 
 .filterPill:hover {
     border-color: var(--pium-navy);
@@ -773,10 +767,6 @@
     border-bottom-color: var(--pium-gold-text);
 }
 
-.subCount {
-    font-size: 12px;
-    color: var(--pium-gold-text);
-}
 
 .filterPill:focus-visible,
 .subPill:focus-visible,

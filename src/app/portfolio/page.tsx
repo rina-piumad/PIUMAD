@@ -153,7 +153,6 @@ function PortfolioContent() {
     };
 
     const subCategories = portfolioCategories.filter(c => activeGroup === null || c.group === activeGroup);
-    const countOf = (categoryId: string) => allPortfolioItems.filter(item => item.category === categoryId).length;
 
     return (
         <Layout>
@@ -172,7 +171,7 @@ function PortfolioContent() {
                             className={`${styles.filterPill} ${view.kind === 'all' ? styles.filterPillActive : ''}`}
                             aria-current={view.kind === 'all' ? 'page' : undefined}
                         >
-                            전체 <sup>{allPortfolioItems.length}</sup>
+                            전체
                         </Link>
                         {categoryGroups.map(g => {
                             const active = view.kind === 'group' && view.group === g.id;
@@ -184,7 +183,7 @@ function PortfolioContent() {
                                     className={`${styles.filterPill} ${active || (view.kind === 'category' && activeGroup === g.id) ? styles.filterPillActive : ''}`}
                                     aria-current={active ? 'page' : undefined}
                                 >
-                                    {g.label} <sup>{getItemsByGroup(g.id).length}</sup>
+                                    {g.label}
                                 </Link>
                             );
                         })}
@@ -194,7 +193,6 @@ function PortfolioContent() {
                     <div className={styles.subRow}>
                         {subCategories.map(c => {
                             const active = view.kind === 'category' && view.category === c.id;
-                            const count = countOf(c.id);
                             return (
                                 <Link
                                     key={c.id}
@@ -204,7 +202,7 @@ function PortfolioContent() {
                                     aria-current={active ? 'page' : undefined}
                                 >
                                     {c.label}
-                                    {count > 0 && <span className={styles.subCount}>{count}</span>}
+                                    
                                 </Link>
                             );
                         })}
