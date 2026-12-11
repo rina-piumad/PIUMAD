@@ -16,7 +16,7 @@ export default function Header() {
         <header className={styles.header}>
             <div className={styles.inner}>
                 <Link href="/" className={styles.brand} aria-label="피움디자인 홈">
-                    <img src="/image/pium-logo.png" alt="" width={40} height={40} />
+                    <img src="/image/pium-logo-white.png" alt="" width={51} height={44} />
                     <span>
                         피움디자인
                         <small>PIUM DESIGN</small>

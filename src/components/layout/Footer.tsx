@@ -14,7 +14,7 @@ export default function Footer() {
             <div className={styles.inner}>
                 <div>
                     <Link href="/" className={styles.brand}>
-                        <img src="/image/pium-logo.png" alt="" width={40} height={40} />
+                        <img src="/image/pium-logo-white.png" alt="" width={51} height={44} />
                         <span>
                             피움디자인
                             <small>PIUM DESIGN</small>

@@ -36,12 +36,10 @@
 }
 
 .brand img {
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 1px solid rgba(234, 217, 182, 0.4);
-    background: var(--pium-navy);
+    /* 흰색 로고(액자 모양 마크)는 투명 배경이라 원형 테두리 없이 그대로 얹는다 */
+    width: auto;
+    height: 44px;
+    object-fit: contain;
 }
 
 .brand small {
