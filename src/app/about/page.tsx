@@ -26,7 +26,7 @@ export default function AboutPage() {
                     </div>
                     <h1 className={styles.pageTitle}>PIUM DESIGN</h1>
                     <p className={styles.pageSubtitle}>피움디자인</p>
-                    <p className={styles.slogan}>💜 고객의 일을 정성스럽게!!</p>
+                    <p className={styles.slogan}>고객의 일을 정성스럽게</p>
                 </section>
 
                 {/* 회사 소개 섹션 */}
@@ -49,16 +49,16 @@ export default function AboutPage() {
                     <div className={styles.introImage}>
                         <div className={styles.statsCard}>
                             <div className={styles.statItem}>
-                                <span className={styles.statNumber}>161+</span>
-                                <span className={styles.statLabel}>작업물</span>
+                                <span className={styles.statNumber}>2022~</span>
+                                <span className={styles.statLabel}>화성에서 시작</span>
                             </div>
                             <div className={styles.statItem}>
-                                <span className={styles.statNumber}>276+</span>
-                                <span className={styles.statLabel}>팔로워</span>
+                                <span className={styles.statNumber}>1–3일</span>
+                                <span className={styles.statLabel}>첫 시안 전달</span>
                             </div>
                             <div className={styles.statItem}>
-                                <span className={styles.statNumber}>3년+</span>
-                                <span className={styles.statLabel}>경력</span>
+                                <span className={styles.statNumber}>2회</span>
+                                <span className={styles.statLabel}>기본 수정 포함</span>
                             </div>
                         </div>
                     </div>
@@ -85,7 +85,7 @@ export default function AboutPage() {
                         <div className={styles.timelineItem}>
                             <span className={styles.timelineYear}>현재</span>
                             <div className={styles.timelineContent}>
-                                <h3>161+ 작업물 달성</h3>
+                                <h3>다양한 분야의 작업을 꾸준히 이어가는 중</h3>
                                 <p>꾸준한 성장과 고객 만족으로 신뢰를 쌓아가는 중</p>
                             </div>
                         </div>
@@ -134,7 +134,7 @@ export default function AboutPage() {
                             <p>효율적인 프로세스로 빠르고 정확한 납품을 약속드립니다.</p>
                         </div>
                         <div className={styles.valueCard}>
-                            <span className={styles.valueIcon}>💜</span>
+                            <span className={styles.valueIcon}>🌷</span>
                             <h3>정성</h3>
                             <p>고객의 일을 내 일처럼 정성스럽게 작업합니다.</p>
                         </div>
@@ -148,7 +148,7 @@ export default function AboutPage() {
                         <div className={styles.processStep}>
                             <span className={styles.stepNumber}>01</span>
                             <h3>상담 & 견적</h3>
-                            <p>전화, 문자, 인스타 DM으로 상담 후 정확한 견적을 안내드립니다.</p>
+                            <p>카카오톡, 전화·문자로 상담 후 정확한 견적을 안내드립니다.</p>
                         </div>
                         <div className={styles.processArrow}>→</div>
                         <div className={styles.processStep}>
@@ -223,6 +223,13 @@ export default function AboutPage() {
                     <h2 className={styles.sectionTitle}>문의하기</h2>
                     <div className={styles.contactInfo}>
                         <div className={styles.contactItem}>
+                            <span className={styles.contactIcon}>💬</span>
+                            <div>
+                                <h4>카카오톡 상담</h4>
+                                <a href={siteInfo.kakao} target="_blank" rel="noopener noreferrer">카카오톡 채널로 문의</a>
+                            </div>
+                        </div>
+                        <div className={styles.contactItem}>
                             <span className={styles.contactIcon}>📞</span>
                             <div>
                                 <h4>전화 / 문자</h4>
@@ -249,7 +256,7 @@ export default function AboutPage() {
                             <span className={styles.contactIcon}>⏰</span>
                             <div>
                                 <h4>운영시간</h4>
-                                <p>평일 09:00 ~ 18:00</p>
+                                <p>{siteInfo.hours}</p>
                             </div>
                         </div>
                     </div>
@@ -263,8 +270,8 @@ export default function AboutPage() {
                         <Link href="/portfolio" className={styles.ctaButtonSecondary}>
                             포트폴리오 보기
                         </Link>
-                        <a href={siteInfo.instagram} className={styles.ctaButtonPrimary} target="_blank" rel="noopener noreferrer">
-                            📸 인스타그램 DM
+                        <a href={siteInfo.kakao} className={styles.ctaButtonPrimary} target="_blank" rel="noopener noreferrer">
+                            카카오톡 상담
                         </a>
                     </div>
                 </section>

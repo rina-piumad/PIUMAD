@@ -37,7 +37,7 @@
 
 .slogan {
     font-size: 20px;
-    color: #8B5CF6;
+    color: var(--pium-gold-text);
     font-weight: 600;
     margin: 0;
 }
@@ -74,7 +74,7 @@
     flex-shrink: 0;
     width: 100px;
     padding: 8px 16px;
-    background: #8B5CF6;
+    background: var(--pium-navy);
     color: white;
     border-radius: 20px;
     font-size: 14px;
@@ -115,9 +115,9 @@
 .clientCard {
     text-align: center;
     padding: 32px 24px;
-    background: linear-gradient(135deg, #F8F7FF 0%, #F0EEFF 100%);
+    background: var(--pium-cream);
     border-radius: 16px;
-    border: 1px solid #E8E4FF;
+    border: 1px solid var(--pium-line);
 }
 
 .clientIcon {
@@ -179,7 +179,7 @@
     display: flex;
     gap: 32px;
     padding: 40px;
-    background: linear-gradient(135deg, #8B5CF6 0%, #A855F7 100%);
+    background: var(--pium-navy);
     border-radius: 20px;
     color: white;
 }
@@ -276,7 +276,7 @@
     width: 48px;
     height: 48px;
     line-height: 48px;
-    background: #8B5CF6;
+    background: var(--pium-navy);
     color: white;
     border-radius: 50%;
     font-size: 16px;
@@ -377,14 +377,14 @@
 }
 
 .contactItem a:hover {
-    color: #8B5CF6;
+    color: var(--pium-gold-text);
 }
 
 /* CTA 섹션 */
 .ctaSection {
     text-align: center;
     padding: 80px 40px;
-    background: linear-gradient(135deg, #8B5CF6 0%, #A855F7 100%);
+    background: var(--pium-navy);
     border-radius: 24px;
     margin-top: 60px;
     color: white;
@@ -509,5 +509,11 @@
 
     .ctaButtons {
         flex-direction: column;
+    }
+}
+/* 좁은 화면에서 주요 클라이언트 카드가 가로로 넘치지 않게 */
+@media (max-width: 768px) {
+    .clientsGrid {
+        grid-template-columns: 1fr;
     }
 }

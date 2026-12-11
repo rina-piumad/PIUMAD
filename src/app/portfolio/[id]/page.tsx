@@ -188,8 +188,6 @@ export default function PortfolioDetailPage() {
                                 </div>
 
                                 <div className={styles.actionButtonsNamecard}>
-                                    <button className={styles.wishButton}>☆</button>
-                                    <button className={styles.cartButtonNamecard}>장바구니</button>
                                     <button className={styles.orderButtonNamecard} onClick={handleOrder}>제작 의뢰하기</button>
                                 </div>
                             </>
@@ -208,7 +206,6 @@ export default function PortfolioDetailPage() {
                                 </div>
 
                                 <div className={styles.actionButtons}>
-                                    <button className={styles.cartButton}>장바구니</button>
                                     <button className={styles.orderButton} onClick={handleOrder}>제작 의뢰하기</button>
                                 </div>
                             </>

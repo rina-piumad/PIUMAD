@@ -1,49 +1,28 @@
 // Common Components - FloatingMenu
-// 플로팅 퀵 메뉴 컴포넌트
+// 데스크톱: 오른쪽 아래 카톡 상담 버튼. 모바일(640px 이하): 하단 바(전화 + 카톡).
+// 모든 페이지에서 Layout이 불러온다.
 
-'use client';
-
-import { useState } from 'react';
 import styles from './FloatingMenu.module.css';
+import { siteInfo } from '@/data/siteInfo';
+import { KakaoIcon, PhoneIcon } from './icons';
 
-interface FloatingMenuProps {
-    phone?: string;
-    kakao?: string;
-    instagram?: string;
-}
-
-export default function FloatingMenu({ phone, kakao, instagram }: FloatingMenuProps) {
-    const [isOpen, setIsOpen] = useState(false);
-
+export default function FloatingMenu() {
     return (
-        <div className={styles.container}>
-            {/* Quick Actions */}
-            <div className={`${styles.actions} ${isOpen ? styles.open : ''}`}>
-                {phone && (
-                    <a href={`tel:${phone}`} className={styles.action} title="전화">
-                        📞
-                    </a>
-                )}
-                {kakao && (
-                    <a href={kakao} target="_blank" rel="noopener noreferrer" className={styles.action} title="카카오톡">
-                        💬
-                    </a>
-                )}
-                {instagram && (
-                    <a href={instagram} target="_blank" rel="noopener noreferrer" className={styles.action} title="인스타그램">
-                        📷
-                    </a>
-                )}
+        <>
+            <a className={styles.fab} href={siteInfo.kakao} target="_blank" rel="noopener noreferrer">
+                <KakaoIcon />
+                카톡 상담
+            </a>
+            <div className={styles.mobileBar}>
+                <a className={styles.tel} href={`tel:${siteInfo.phone}`}>
+                    <PhoneIcon />
+                    전화
+                </a>
+                <a className={styles.kakao} href={siteInfo.kakao} target="_blank" rel="noopener noreferrer">
+                    <KakaoIcon />
+                    카카오톡으로 견적 문의
+                </a>
             </div>
-
-            {/* Toggle Button */}
-            <button
-                className={`${styles.toggle} ${isOpen ? styles.active : ''}`}
-                onClick={() => setIsOpen(!isOpen)}
-                aria-label="퀵 메뉴"
-            >
-                {isOpen ? '✕' : '💬'}
-            </button>
-        </div>
+        </>
     );
 }

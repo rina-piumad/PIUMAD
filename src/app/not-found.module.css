@@ -12,7 +12,8 @@
     font-size: 72px;
     font-weight: 800;
     line-height: 1;
-    color: var(--color-text);
+    font-family: var(--pium-serif);
+    color: var(--pium-gold-text);
     margin-bottom: 16px;
 }
 
@@ -43,7 +44,7 @@
     display: inline-flex;
     align-items: center;
     padding: 14px 28px;
-    border-radius: 12px;
+    border-radius: 999px;
     font-size: 15px;
     font-weight: 600;
     text-decoration: none;
@@ -51,18 +52,18 @@
 }
 
 .primary {
-    background: var(--color-primary);
-    color: var(--color-text-inverse);
+    background: var(--pium-navy);
+    color: #fff;
 }
 
 .secondary {
-    background: var(--color-bg-secondary);
-    color: var(--color-text);
+    background: var(--pium-cream);
+    color: var(--pium-navy);
 }
 
 .kakao {
-    background: #FEE500;
-    color: #3C1E1E;
+    background: var(--pium-kakao);
+    color: var(--pium-kakao-ink);
 }
 
 .primary:hover,

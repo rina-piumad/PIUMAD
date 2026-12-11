@@ -374,7 +374,7 @@
 .orderButton {
     flex: 2;
     padding: 16px 24px;
-    background: #8B5CF6;
+    background: var(--pium-navy);
     border: none;
     border-radius: 8px;
     color: white;
@@ -385,7 +385,7 @@
 }
 
 .orderButton:hover {
-    background: #7C3AED;
+    background: var(--pium-navy-2);
 }
 
 /* 관련 포트폴리오 */
@@ -590,4 +590,8 @@
         font-size: 14px;
         white-space: nowrap;
     }
+}
+/* 칸 안의 긴 내용이 칸을 밀어 화면 밖으로 넘치지 않게 */
+.productTop > * {
+    min-width: 0;
 }

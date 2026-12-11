@@ -2,8 +2,18 @@
 // 루트 레이아웃 - 전체 앱에 적용
 
 import type { Metadata } from 'next';
+import { Noto_Serif_KR } from 'next/font/google';
 import '@/styles/globals.css';
 import { SITE_URL } from '@/data/siteInfo';
+
+// 큰 제목·숫자용 명조 (로고 글씨와 맞춤). 첫 화면이 늦지 않게 굵기 하나만 불러온다.
+const serifKr = Noto_Serif_KR({
+    weight: '700',
+    subsets: ['latin'],
+    display: 'swap',
+    preload: false,
+    variable: '--font-serif-kr',
+});
 
 const SITE_DESCRIPTION =
     '피움디자인 - 카탈로그·책자, 리플렛, 전단지·포스터, 카드뉴스, 명함, 간판(SIGN), 로고 디자인과 인쇄 제작 전문. 경기도 화성.';
@@ -38,7 +48,7 @@ export default function RootLayout({
     children: React.ReactNode;
 }) {
     return (
-        <html lang="ko">
+        <html lang="ko" className={serifKr.variable}>
             <body>{children}</body>
         </html>
     );

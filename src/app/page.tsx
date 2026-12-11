@@ -3,8 +3,6 @@
 
 import { Layout } from '@/components/layout';
 import { HeroSlider, CategoryIcons, PortfolioGrid } from '@/components/sections';
-import { FloatingMenu, ScrollToTop } from '@/components/common';
-import { siteInfo } from '@/data/siteInfo';
 import { getLatestPortfolioItems } from '@/data/portfolioData';
 
 // 히어로 슬라이더 데이터
@@ -127,16 +125,6 @@ export default function Home() {
                     showFilter={false}
                 />
             </section>
-
-            {/* 플로팅 메뉴 */}
-            <FloatingMenu
-                phone={siteInfo.phone}
-                kakao={siteInfo.kakao}
-                instagram={siteInfo.instagram}
-            />
-
-            {/* 맨 위로 버튼 */}
-            <ScrollToTop />
         </Layout>
     );
 }

@@ -63,7 +63,7 @@ export default function PrintGuidePage() {
                         <h2 className={styles.korTitle}>리플렛 접지 종류</h2>
                         <p className={styles.sectionDesc}>
                             필요에 따라 접는 횟수를 달리해 다양한 정보를 전달할 수 있는 리플렛의 접지방법을 알려 드립니다.<br/>
-                            기본적으로 가장 많이 사용되는 접지방법이며 디자인과 용도에 맞는 접지방법을 백고미디자인이 함께 고민해 드릴게요.
+                            기본적으로 가장 많이 사용되는 접지방법이며 디자인과 용도에 맞는 접지방법을 피움디자인이 함께 고민해 드릴게요.
                         </p>
                     </div>
 
@@ -130,10 +130,6 @@ export default function PrintGuidePage() {
 function GuideCard({ title, desc }: { title: string, desc: string }) {
     return (
         <div className={styles.card}>
-            {/* 임시 이미지 플레이스홀더 */}
-            <div className={styles.imagePlaceholder}>
-                <span>Image (준비중)</span>
-            </div>
             <h3 className={styles.cardTitle}>{title}</h3>
             <p className={styles.cardDesc}>{desc}</p>
         </div>

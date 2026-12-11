@@ -10,6 +10,7 @@ export const siteInfo = {
     kakao: 'https://pf.kakao.com/_PrxjdG',
     instagram: 'https://www.instagram.com/pium.design/',
     instagramHandle: '@pium.design',
+    hours: '평일 09:00–18:00 (점심 12–13시, 주말·공휴일 휴무)',
     businessInfo: {
         company: '피움디자인',
         ceo: '최성희',
