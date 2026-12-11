@@ -1,5 +1,5 @@
 // Portfolio Page
-// 포트폴리오 목록 페이지 (100gomidesign.com 스타일)
+// 포트폴리오 목록 페이지: 전체 / 묶음(?group=) / 카테고리(?category=) 보기
 
 'use client';
 
@@ -9,7 +9,17 @@ import Link from 'next/link';
 import { Layout } from '@/components/layout';
 import ThumbImage from '@/components/ui/ThumbImage';
 import styles from './page.module.css';
-import { allPortfolioItems as sharedPortfolioItems, PortfolioItem } from '@/data/portfolioData';
+import {
+    allPortfolioItems,
+    categoryGroups,
+    getCategory,
+    getItemsByGroup,
+    isCategoryGroupId,
+    portfolioCategories,
+    type CategoryGroupId,
+    type PortfolioItem,
+} from '@/data/portfolioData';
+import { siteInfo } from '@/data/siteInfo';
 
 // 카탈로그 카드 컴포넌트 (미니 슬라이더 포함)
 interface CatalogItem {
@@ -27,7 +37,7 @@ interface CatalogItem {
     subCategory?: string;
 }
 
-function CatalogCard({ item, index }: { item: CatalogItem, index?: number }) {
+function CatalogCard({ item, index, showBest = false }: { item: CatalogItem, index?: number, showBest?: boolean }) {
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
     const images = item.images || [item.thumbnail];
 
@@ -51,7 +61,7 @@ function CatalogCard({ item, index }: { item: CatalogItem, index?: number }) {
                     className={styles.cardImage}
                     eager={index !== undefined && index < 3}
                 />
-                {item.isBest && (
+                {showBest && item.isBest && (
                     <span className={styles.bestBadge}>
                         BEST {item.bestRank || (index !== undefined ? index + 1 : '')}
                     </span>
@@ -83,87 +93,57 @@ function CatalogCard({ item, index }: { item: CatalogItem, index?: number }) {
     );
 }
 
-// 포트폴리오 데이터 사용 (portfolioData.ts에서 가져옴)
-const allPortfolioItems = sharedPortfolioItems;
+// 보기 방식 (리뉴얼 기획서 7장)
+// ?category= 가 있으면 카테고리, ?group= 이 있으면 묶음, 둘 다 없으면 "전체". 둘 다 있으면 category를 따른다.
+type View =
+    | { kind: 'all' }
+    | { kind: 'group'; group: CategoryGroupId }
+    | { kind: 'category'; category: string };
 
-// 카테고리 필터 (점 포함 스타일)
-const categories = [
-    { id: 'all', label: '전체', icon: '🎨' },
-    { id: 'logo', label: 'LOGO', icon: '🎨' },
-    { id: 'sign', label: 'SIGN 디자인', icon: '🪧' },
-    { id: 'banner', label: '현수막', icon: '🎌' },
-    { id: 'catalog', label: '카탈로그 • 책자', icon: '📖' },
-    { id: 'leaflet', label: '리플렛', icon: '📄' },
-    { id: 'flyer', label: '전단지 • 포스터', icon: '📃' },
-    { id: 'cardnews', label: '카드뉴스 • SNS', icon: '📱' },
-    { id: 'namecard', label: '명함', icon: '💳' },
-    { id: 'plaque', label: '상패', icon: '🏆' },
-    { id: 'goods', label: '홍보 물품', icon: '🛍️' },
-];
+function readView(group: string | null, category: string | null): View {
+    if (category && getCategory(category)) return { kind: 'category', category };
+    if (isCategoryGroupId(group)) return { kind: 'group', group };
+    return { kind: 'all' };
+}
 
-const ITEMS_PER_PAGE = 6;
+const ITEMS_PER_PAGE = 12;
 
-// SIGN 서브 카테고리
-const signSubCategories = [
-    { id: 'all', label: '전체' },
-    { id: 'signboard', label: '간판' },
-    { id: 'neon', label: '네온' },
-    { id: 'standing', label: '입간판' },
-];
+const byLatest = (a: PortfolioItem, b: PortfolioItem) => parseInt(b.id) - parseInt(a.id);
 
 function PortfolioContent() {
     const searchParams = useSearchParams();
-    const initialCategory = searchParams.get('category') || 'all';
+    const view = readView(searchParams.get('group'), searchParams.get('category'));
+    const viewKey = view.kind === 'all' ? 'all' : view.kind === 'group' ? `g:${view.group}` : `c:${view.category}`;
 
+    // 보기가 바뀌면 1페이지로 (렌더 중 상태 조정 - effect 연쇄 렌더 방지)
     const [currentPage, setCurrentPage] = useState(1);
-    const [activeCategory, setActiveCategory] = useState(initialCategory);
-    const [activeSignSubCategory, setActiveSignSubCategory] = useState('all');
-
-    // URL 파라미터 변경 시 카테고리 업데이트 (렌더 중 상태 조정 - effect 연쇄 렌더 방지)
-    const categoryParam = searchParams.get('category');
-    const [prevCategoryParam, setPrevCategoryParam] = useState(categoryParam);
-    if (categoryParam !== prevCategoryParam) {
-        setPrevCategoryParam(categoryParam);
-        if (categoryParam) {
-            setActiveCategory(categoryParam);
-            setCurrentPage(1);
-        }
+    const [prevViewKey, setPrevViewKey] = useState(viewKey);
+    if (viewKey !== prevViewKey) {
+        setPrevViewKey(viewKey);
+        setCurrentPage(1);
     }
 
-    // 카테고리별 필터링
-    let filteredItems = activeCategory === 'all'
-        ? allPortfolioItems
-        : allPortfolioItems.filter(item => item.category === activeCategory);
+    const activeGroup: CategoryGroupId | null =
+        view.kind === 'group' ? view.group : view.kind === 'category' ? getCategory(view.category)?.group ?? null : null;
 
-    // SIGN 카테고리 선택 시 서브 카테고리 필터링
-    if (activeCategory === 'sign' && activeSignSubCategory !== 'all') {
-        filteredItems = filteredItems.filter(item => (item as CatalogItem).subCategory === activeSignSubCategory);
-    }
+    const items =
+        view.kind === 'all'
+            ? allPortfolioItems
+            : view.kind === 'group'
+              ? getItemsByGroup(view.group)
+              : allPortfolioItems.filter(item => item.category === view.category);
 
-    const bestItems = filteredItems.filter(item => item.isBest);
-    // 최신순 정렬 (ID 높은 순)
-    const regularItems = filteredItems
-        .filter(item => !item.isBest)
-        .sort((a, b) => parseInt(b.id) - parseInt(a.id));
+    // BEST 순위는 카테고리마다 따로 매긴 값이라, 카테고리 탭에서만 앞쪽 정렬·배지를 쓴다
+    const showBest = view.kind === 'category';
+    const bestItems = showBest
+        ? items.filter(item => item.isBest).sort((a, b) => (a.bestRank ?? 99) - (b.bestRank ?? 99))
+        : [];
+    const regularItems = (showBest ? items.filter(item => !item.isBest) : [...items]).sort(byLatest);
 
-    // 페이지네이션 계산
     const totalPages = Math.ceil(regularItems.length / ITEMS_PER_PAGE);
     const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
     const endIndex = startIndex + ITEMS_PER_PAGE;
     const currentItems = regularItems.slice(startIndex, endIndex);
-
-    // 카테고리 변경 시 페이지 초기화
-    const handleCategoryChange = (categoryId: string) => {
-        setActiveCategory(categoryId);
-        setActiveSignSubCategory('all');
-        setCurrentPage(1);
-    };
-
-    // 서브 카테고리 변경
-    const handleSignSubCategoryChange = (subCategoryId: string) => {
-        setActiveSignSubCategory(subCategoryId);
-        setCurrentPage(1);
-    };
 
     const goToPage = (page: number) => {
         setCurrentPage(page);
@@ -172,132 +152,164 @@ function PortfolioContent() {
         }, 100);
     };
 
-    // 카탈로그 슬라이더 상태
-    const [catalogSlideIndex, setCatalogSlideIndex] = useState(0);
-    const catalogItems = allPortfolioItems.filter(item => item.category === 'catalog');
-
-    const goToCatalogSlide = (index: number) => {
-        if (index >= 0 && index < catalogItems.length) {
-            setCatalogSlideIndex(index);
-        }
-    };
-
+    const subCategories = portfolioCategories.filter(c => activeGroup === null || c.group === activeGroup);
+    const countOf = (categoryId: string) => allPortfolioItems.filter(item => item.category === categoryId).length;
 
     return (
         <Layout>
             <div className={styles.container}>
                 {/* 페이지 헤더 */}
                 <div className={styles.pageHeader}>
-                    <h1 className={styles.pageTitle}>포트폴리오 •</h1>
+                    <h1 className={styles.pageTitle}>포트폴리오</h1>
                 </div>
 
-                {/* 카테고리 아이콘 그리드 */}
-                <div className={styles.categoryIcons}>
-                    <div className={styles.categoryGrid}>
-                        {categories.map((cat) => (
-                            <button
-                                key={cat.id}
-                                onClick={() => handleCategoryChange(cat.id)}
-                                className={`${styles.categoryIconItem} ${activeCategory === cat.id ? styles.activeIconItem : ''}`}
-                            >
-                                <div className={styles.iconCircle}>
-                                    <span className={styles.iconEmoji}>{cat.icon}</span>
-                                </div>
-                                <span className={styles.iconLabel}>{cat.label}</span>
-                            </button>
-                        ))}
+                {/* 묶음 필터 */}
+                <nav aria-label="작업 분야" className={styles.filterNav}>
+                    <div className={styles.filterRow}>
+                        <Link
+                            href="/portfolio"
+                            scroll={false}
+                            className={`${styles.filterPill} ${view.kind === 'all' ? styles.filterPillActive : ''}`}
+                            aria-current={view.kind === 'all' ? 'page' : undefined}
+                        >
+                            전체 <sup>{allPortfolioItems.length}</sup>
+                        </Link>
+                        {categoryGroups.map(g => {
+                            const active = view.kind === 'group' && view.group === g.id;
+                            return (
+                                <Link
+                                    key={g.id}
+                                    href={`/portfolio?group=${g.id}`}
+                                    scroll={false}
+                                    className={`${styles.filterPill} ${active || (view.kind === 'category' && activeGroup === g.id) ? styles.filterPillActive : ''}`}
+                                    aria-current={active ? 'page' : undefined}
+                                >
+                                    {g.label} <sup>{getItemsByGroup(g.id).length}</sup>
+                                </Link>
+                            );
+                        })}
                     </div>
-                </div>
+
+                    {/* 카테고리 (묶음을 고르면 그 묶음 안의 것만) */}
+                    <div className={styles.subRow}>
+                        {subCategories.map(c => {
+                            const active = view.kind === 'category' && view.category === c.id;
+                            const count = countOf(c.id);
+                            return (
+                                <Link
+                                    key={c.id}
+                                    href={`/portfolio?category=${c.id}`}
+                                    scroll={false}
+                                    className={`${styles.subPill} ${active ? styles.subPillActive : ''}`}
+                                    aria-current={active ? 'page' : undefined}
+                                >
+                                    {c.label}
+                                    {count > 0 && <span className={styles.subCount}>{count}</span>}
+                                </Link>
+                            );
+                        })}
+                    </div>
+                </nav>
 
                 {/* 메인 포트폴리오 그리드 */}
                 <section className={styles.portfolioSection}>
-                    <div className={styles.sortBar}>
-                        <span className={styles.itemCount}>
-                            총 {regularItems.length}개 중 {startIndex + 1}-{Math.min(endIndex, regularItems.length)}개
-                        </span>
-                        <select className={styles.sortSelect}>
-                            <option>최신순</option>
-                            <option>인기순</option>
-                            <option>이름순</option>
-                        </select>
-                    </div>
-
-                    {/* 베스트 아이템 (상단 노출) */}
-                    {currentPage === 1 && bestItems.length > 0 && (
-                        <div className={styles.portfolioGrid} style={{ marginBottom: '40px' }}>
-                            {bestItems.map((item, index) => (
-                                <CatalogCard key={item.id} item={item} index={index} />
-                            ))}
+                    {items.length === 0 ? (
+                        <div className={styles.emptyState}>
+                            <p>작업 사례를 준비 중입니다. 상담은 카톡으로 문의해 주세요.</p>
+                            <a href={siteInfo.kakao} target="_blank" rel="noopener noreferrer" className={styles.emptyKakao}>
+                                카카오톡 상담
+                            </a>
                         </div>
-                    )}
+                    ) : (
+                        <>
+                            <div className={styles.sortBar}>
+                                <span className={styles.itemCount}>
+                                    총 {items.length}개
+                                    {totalPages > 1 && ` · ${currentPage} / ${totalPages} 페이지`}
+                                </span>
+                                <span className={styles.itemCount}>최신순</span>
+                            </div>
 
-                    {/* 일반 아이템 그리드 */}
-                    <div className={styles.portfolioGrid}>
-                        {currentItems.map((item) => (
-                            <CatalogCard key={item.id} item={item} />
-                        ))}
-                    </div>
+                            {/* 베스트 아이템 (카테고리 탭 1페이지에서만 상단 노출) */}
+                            {currentPage === 1 && bestItems.length > 0 && (
+                                <div className={styles.portfolioGrid} style={{ marginBottom: '40px' }}>
+                                    {bestItems.map((item, index) => (
+                                        <CatalogCard key={item.id} item={item} index={index} showBest />
+                                    ))}
+                                </div>
+                            )}
+
+                            {/* 일반 아이템 그리드 */}
+                            <div className={styles.portfolioGrid}>
+                                {currentItems.map((item, index) => (
+                                    <CatalogCard key={item.id} item={item} index={currentPage === 1 && bestItems.length === 0 ? index : undefined} />
+                                ))}
+                            </div>
+                        </>
+                    )}
                 </section>
 
                 {/* 페이지네이션 */}
-                <div className={styles.pagination}>
-                    <button
-                        type="button"
-                        className={styles.pageButton}
-                        onClick={() => goToPage(1)}
-                        disabled={currentPage === 1}
-                    >
-                        ‹‹ 처음
-                    </button>
-                    <button
-                        type="button"
-                        className={styles.pageButton}
-                        onClick={() => goToPage(currentPage - 1)}
-                        disabled={currentPage === 1}
-                    >
-                        ‹ 이전
-                    </button>
-
-                    {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                {totalPages > 1 && (
+                    <div className={styles.pagination}>
                         <button
-                            key={page}
                             type="button"
-                            className={`${styles.pageButton} ${currentPage === page ? styles.activePage : ''}`}
-                            onClick={() => goToPage(page)}
+                            className={styles.pageButton}
+                            onClick={() => goToPage(1)}
+                            disabled={currentPage === 1}
                         >
-                            {page}
+                            ‹‹ 처음
                         </button>
-                    ))}
+                        <button
+                            type="button"
+                            className={styles.pageButton}
+                            onClick={() => goToPage(currentPage - 1)}
+                            disabled={currentPage === 1}
+                        >
+                            ‹ 이전
+                        </button>
 
-                    <button
-                        type="button"
-                        className={styles.pageButton}
-                        onClick={() => goToPage(currentPage + 1)}
-                        disabled={currentPage === totalPages}
-                    >
-                        다음 ›
-                    </button>
-                    <button
-                        type="button"
-                        className={styles.pageButton}
-                        onClick={() => goToPage(totalPages)}
-                        disabled={currentPage === totalPages}
-                    >
-                        끝 ››
-                    </button>
-                </div>
-            </div >
-        </Layout >
+                        {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                            <button
+                                key={page}
+                                type="button"
+                                className={`${styles.pageButton} ${currentPage === page ? styles.activePage : ''}`}
+                                onClick={() => goToPage(page)}
+                                aria-current={currentPage === page ? 'page' : undefined}
+                            >
+                                {page}
+                            </button>
+                        ))}
+
+                        <button
+                            type="button"
+                            className={styles.pageButton}
+                            onClick={() => goToPage(currentPage + 1)}
+                            disabled={currentPage === totalPages}
+                        >
+                            다음 ›
+                        </button>
+                        <button
+                            type="button"
+                            className={styles.pageButton}
+                            onClick={() => goToPage(totalPages)}
+                            disabled={currentPage === totalPages}
+                        >
+                            끝 ››
+                        </button>
+                    </div>
+                )}
+            </div>
+        </Layout>
     );
 }
-
 export default function PortfolioPage() {
     return (
         <Suspense fallback={
             <Layout>
                 <div className={styles.container}>
                     <div className={styles.pageHeader}>
-                        <h1 className={styles.pageTitle}>포트폴리오 •</h1>
+                        <h1 className={styles.pageTitle}>포트폴리오</h1>
                     </div>
                     <div style={{ textAlign: 'center', padding: '60px 0', color: '#888' }}>
                         로딩 중...
