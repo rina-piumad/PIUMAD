@@ -9,6 +9,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
     "images": "node scripts/optimize-images.mjs",
     "thumbs": "node scripts/optimize-images.mjs thumbs",
     "images:check": "node scripts/optimize-images.mjs check"

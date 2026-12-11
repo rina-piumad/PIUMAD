@@ -97,6 +97,28 @@
     --space-24: 6rem;
     /* 96px */
 
+    /* ----- 리뉴얼 색 (로고의 네이비·골드, 기획서 6장) -----
+       옛 변수는 화면 요소를 모두 옮긴 뒤 지운다. */
+    --pium-navy: #161F3D;
+    --pium-navy-2: #202C57;
+    --pium-navy-3: #2B3968;
+    --pium-navy-deep: #0F1630;
+    --pium-cream: #F6F1E6;
+    --pium-paper: #FFFDF8;
+    --pium-gold: #C9A468;        /* 네이비 위 강조 전용. 밝은 배경 위 글자로 쓰지 않음 */
+    --pium-gold-soft: #EAD9B6;
+    --pium-gold-text: #806027;   /* 밝은 배경 위 글자 (크림 대비 5.15:1) */
+    --pium-ink: #151A2D;
+    --pium-mute: #6B6F82;
+    --pium-line: #E6DDCB;
+    --pium-kakao: #FEE500;       /* 카카오톡 버튼에만 */
+    --pium-kakao-ink: #191919;
+
+    --pium-sans: 'Pretendard Variable', Pretendard, -apple-system, 'Segoe UI', 'Malgun Gothic', sans-serif;
+    --pium-serif: var(--font-serif-kr, 'Noto Serif KR'), 'Nanum Myeongjo', Batang, serif;
+    --pium-radius: 20px;
+    --pium-wrap: 1240px;
+
     /* Breakpoints (참고용) */
     --screen-sm: 640px;
     --screen-md: 768px;
