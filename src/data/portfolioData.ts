@@ -783,7 +783,7 @@ export const portfolioCategories: PortfolioCategory[] = [
     { id: 'logo', label: '로고', group: 'brand' },
     { id: 'namecard', label: '명함', group: 'brand' },
     { id: 'plaque', label: '상패', group: 'brand' },
-    { id: 'sign', label: '간판 · 사인', group: 'sign' },
+    { id: 'sign', label: '간판', group: 'sign' },
     { id: 'banner', label: '현수막', group: 'sign' },
     { id: 'leaflet', label: '리플렛', group: 'print' },
     { id: 'flyer', label: '전단지 · 포스터', group: 'print' },
