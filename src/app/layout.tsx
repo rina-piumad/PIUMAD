@@ -5,6 +5,7 @@ import type { Metadata } from 'next';
 import { Noto_Serif_KR } from 'next/font/google';
 import '@/styles/globals.css';
 import { SITE_URL } from '@/data/siteInfo';
+import VisitTracker from '@/components/common/VisitTracker';
 
 // 큰 제목·숫자용 명조 (로고 글씨와 맞춤). 첫 화면이 늦지 않게 굵기 하나만 불러온다.
 const serifKr = Noto_Serif_KR({
@@ -50,7 +51,10 @@ export default function RootLayout({
 }) {
     return (
         <html lang="ko" className={serifKr.variable}>
-            <body>{children}</body>
+            <body>
+                {children}
+                <VisitTracker />
+            </body>
         </html>
     );
 }
