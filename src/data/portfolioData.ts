@@ -15,6 +15,10 @@ export interface PortfolioItem {
     category: string;
     detailImage?: string;
     guideImage?: string;
+    /** 메인 포트폴리오 구역에 나오는 순서 (작을수록 앞). 없으면 메인에 안 나옴. isBest와 별개 */
+    featured?: number;
+    /** 메인 타일 크기: big = 2×2, wide = 가로 2칸, 없으면 기본 */
+    tile?: 'big' | 'wide';
 }
 
 export const allPortfolioItems: PortfolioItem[] = [
@@ -401,6 +405,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     },
     {
         id: '31',
+        featured: 12,
         title: '전단지 디자인 E',
         thumbnail: '/portfolio/전단지/스크린샷 2025-12-24 212206.jpg',
         workType: '전단지 디자인',
@@ -490,6 +495,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     },
     {
         id: '39',
+        featured: 10,
         title: '봉담읍둘레길 스토리 발굴',
         thumbnail: '/portfolio/리플렛/봉담읍둘레길 스토리 발굴.jpg',
         workType: '리플렛 디자인',
@@ -523,6 +529,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     },
     {
         id: '42',
+        featured: 3,
         title: '전주기전대학 일자리플러스센터',
         thumbnail: '/portfolio/리플렛/전주기전대학 일자리플러스센터.jpg',
         workType: '리플렛 디자인',
@@ -545,6 +552,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     },
     {
         id: '44',
+        featured: 7,
         title: '창립70주년 리플렛',
         thumbnail: '/portfolio/리플렛/창립70주년.jpg',
         workType: '리플렛 디자인',
@@ -580,6 +588,8 @@ export const allPortfolioItems: PortfolioItem[] = [
     // 카탈로그 • 책자 - 금천구아동친화예산서
     {
         id: '46',
+        featured: 4,
+        tile: 'wide',
         title: '금천구 아동친화 예산서',
         thumbnail: '/portfolio/카탈로그/금천구아동친화예산서/스크린샷 2026-01-06 143340.jpg',
         images: [
@@ -595,6 +605,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     // 카탈로그 • 책자 - 기배동 주민총회 (슬라이드)
     {
         id: '47',
+        featured: 11,
         title: '기배동 주민총회',
         thumbnail: '/portfolio/카탈로그/기배동 주민총회/기배동주민총회.jpg',
         images: [
@@ -629,6 +640,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     // 상패
     {
         id: '57',
+        featured: 9,
         title: '63골프친구들 상패',
         thumbnail: '/portfolio/상패/63골프친구들/화면 캡처 2026-01-08 134204.jpg',
         workType: '상패 디자인',
@@ -641,6 +653,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     // LOGO 디자인
     {
         id: '55',
+        featured: 2,
         title: '라움뮤직 로고',
         thumbnail: '/portfolio/LOGO/라움뮤직/라움뮤직-01.jpg',
         images: [
@@ -656,6 +669,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     },
     {
         id: '56',
+        featured: 6,
         title: '하이안코리아 로고',
         thumbnail: '/portfolio/LOGO/하이안코리아/하이안코리아-02.jpg',
         workType: 'LOGO 디자인',
@@ -668,6 +682,8 @@ export const allPortfolioItems: PortfolioItem[] = [
     // SIGN 디자인
     {
         id: '49',
+        featured: 1,
+        tile: 'big',
         title: '소담김밥 네온사인',
         thumbnail: '/portfolio/SIGN/소담김밥네온.jpg',
         images: [
@@ -683,6 +699,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     },
     {
         id: '50',
+        featured: 5,
         title: '용당2동 사인',
         thumbnail: '/portfolio/SIGN/용당2동.jpg',
         images: [
@@ -698,6 +715,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     },
     {
         id: '51',
+        featured: 8,
         title: '청라김밥 사인',
         thumbnail: '/portfolio/SIGN/청라김밥.jpg',
         images: [
@@ -761,4 +779,55 @@ export function getLatestPortfolioItems(count: number = 6): PortfolioItem[] {
 export function getPortfolioByCategory(category: string): PortfolioItem[] {
     if (category === 'all') return allPortfolioItems;
     return allPortfolioItems.filter(item => item.category === category);
+}
+
+// ----- 카테고리와 묶음 (리뉴얼 기획서 7장) -----
+// 건수는 화면에서 데이터로 직접 센다 (고정 숫자를 쓰지 않음).
+
+export type CategoryGroupId = 'brand' | 'sign' | 'print' | 'online';
+
+export interface PortfolioCategory {
+    id: string;
+    label: string;
+    group: CategoryGroupId;
+}
+
+export const portfolioCategories: PortfolioCategory[] = [
+    { id: 'logo', label: '로고', group: 'brand' },
+    { id: 'namecard', label: '명함', group: 'brand' },
+    { id: 'plaque', label: '상패', group: 'brand' },
+    { id: 'sign', label: '간판 · 사인', group: 'sign' },
+    { id: 'banner', label: '현수막', group: 'sign' },
+    { id: 'leaflet', label: '리플렛', group: 'print' },
+    { id: 'flyer', label: '전단지 · 포스터', group: 'print' },
+    { id: 'catalog', label: '카탈로그 · 책자', group: 'print' },
+    { id: 'cardnews', label: '카드뉴스 · SNS', group: 'online' },
+    { id: 'goods', label: '홍보 물품', group: 'online' },
+];
+
+export const categoryGroups: { id: CategoryGroupId; label: string; summary: string }[] = [
+    { id: 'brand', label: '브랜드', summary: '로고 · 명함 · 상패' },
+    { id: 'sign', label: '간판 · 사인', summary: '간판 · 네온사인 · 현수막' },
+    { id: 'print', label: '인쇄 홍보물', summary: '리플렛 · 전단지 · 포스터 · 카탈로그 · 책자' },
+    { id: 'online', label: '온라인 · 굿즈', summary: '카드뉴스 · SNS 콘텐츠 · 홍보 물품' },
+];
+
+export function isCategoryGroupId(value: string | null): value is CategoryGroupId {
+    return categoryGroups.some(g => g.id === value);
+}
+
+export function getCategory(categoryId: string): PortfolioCategory | undefined {
+    return portfolioCategories.find(c => c.id === categoryId);
+}
+
+export function getItemsByGroup(group: CategoryGroupId): PortfolioItem[] {
+    const ids = portfolioCategories.filter(c => c.group === group).map(c => c.id);
+    return allPortfolioItems.filter(item => ids.includes(item.category));
+}
+
+// 메인 노출 작업 (featured 순서대로). 앞에서 몇 개 자르던 방식을 대체한다.
+export function getFeaturedItems(): PortfolioItem[] {
+    return allPortfolioItems
+        .filter(item => item.featured !== undefined)
+        .sort((a, b) => (a.featured ?? 0) - (b.featured ?? 0));
 }
