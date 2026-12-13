@@ -915,8 +915,9 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '68',
         title: '홀스플라센타 프리미엄 패키지',
-        thumbnail: '/portfolio/패키지/한미 홀스플라센타/홀스플라센타.jpg',
+        thumbnail: '/portfolio/패키지/한미 홀스플라센타/홀스플라센타목업.jpg',
         images: [
+            '/portfolio/패키지/한미 홀스플라센타/홀스플라센타목업.jpg',
             '/portfolio/패키지/한미 홀스플라센타/홀스플라센타.jpg',
             '/portfolio/패키지/한미 홀스플라센타/홀스플라센타라벨.jpg',
         ],
