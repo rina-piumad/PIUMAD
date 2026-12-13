@@ -269,19 +269,19 @@
     color: rgba(255, 255, 255, 0.6);
 }
 
-/* ----- 서비스명 흐름 띠 ----- */
+/* ----- 취급 품목 띠 (가운데 정렬) ----- */
 .marquee {
     background: var(--pium-cream);
     border-bottom: 1px solid var(--pium-line);
-    overflow: hidden;
-    padding: 18px 0;
+    padding: 18px 20px;
 }
 
 .marqueeTrack {
     display: flex;
-    gap: 48px;
-    width: max-content;
-    animation: marquee 38s linear infinite;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px 0;
 }
 
 .marqueeTrack span {
@@ -291,18 +291,13 @@
     white-space: nowrap;
     display: flex;
     align-items: center;
-    gap: 48px;
 }
 
-.marqueeTrack span::after {
+/* 품목 사이에만 구분 별 (맨 앞·맨 뒤에는 없음) */
+.marqueeTrack span + span::before {
     content: '✽';
     color: var(--pium-gold-text);
-}
-
-@keyframes marquee {
-    to {
-        transform: translateX(-50%);
-    }
+    margin: 0 16px;
 }
 
 /* ----- 공통 구역 ----- */
@@ -924,18 +919,6 @@
 
 /* 움직임 줄이기: 흐름 띠·확대·떠오름 모두 끔 */
 @media (prefers-reduced-motion: reduce) {
-    .marqueeTrack {
-        animation: none;
-        flex-wrap: wrap;
-        width: auto;
-        padding: 0 20px;
-        gap: 12px 24px;
-    }
-
-    .marqueeTrack span[aria-hidden='true'] {
-        display: none;
-    }
-
     .btn,
     .tile img,
     .tileInfo,

@@ -405,7 +405,6 @@ export const allPortfolioItems: PortfolioItem[] = [
     },
     {
         id: '31',
-        featured: 12,
         title: '전단지 디자인 E',
         thumbnail: '/portfolio/전단지/스크린샷 2025-12-24 212206.jpg',
         workType: '전단지 디자인',
@@ -881,6 +880,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     },
     {
         id: '66',
+        featured: 12,
         title: '산양유 초유 단백질 패키지',
         thumbnail: '/portfolio/패키지/산양유 초유 단백질/산양유초유.jpg',
         images: [
