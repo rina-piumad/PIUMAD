@@ -42,6 +42,10 @@ export const metadata: Metadata = {
         // 공유 미리보기 이미지. 1200×630 새 이미지를 만들기 전까지 기존 슬라이드 사진을 복사해 씀 (기획서 13장 9번)
         images: [{ url: '/og/og-default.jpg', alt: '피움디자인 포트폴리오' }],
     },
+    // ChatGPT 비즈니스 소유권 인증 → <head>에 <meta name="business-profile-verification"> 로 출력됨
+    other: {
+        'business-profile-verification': 'd-AT3n2h1OgdnIOt0kC6y7f0JXNOhODQjAUYajpBomQ',
+    },
 };
 
 export default function RootLayout({
