@@ -900,6 +900,10 @@ export const allPortfolioItems: PortfolioItem[] = [
         id: '67',
         title: '사슴태반 프리미엄 패키지',
         thumbnail: '/portfolio/패키지/한미 사슴태반/사슴태반.jpg',
+        images: [
+            '/portfolio/패키지/한미 사슴태반/사슴태반.jpg',
+            '/portfolio/패키지/한미 사슴태반/사슴태반1.jpg',
+        ],
         workType: '패키지 디자인',
         client: '한미P&B',
         designer: 'PIUM',
