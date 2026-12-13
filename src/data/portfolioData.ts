@@ -911,6 +911,32 @@ export const allPortfolioItems: PortfolioItem[] = [
         isNew: true,
         category: 'package',
     },
+    {
+        id: '68',
+        title: '홀스플라센타 프리미엄 패키지',
+        thumbnail: '/portfolio/패키지/한미 홀스플라센타/홀스플라센타.jpg',
+        images: [
+            '/portfolio/패키지/한미 홀스플라센타/홀스플라센타.jpg',
+            '/portfolio/패키지/한미 홀스플라센타/홀스플라센타라벨.jpg',
+        ],
+        workType: '패키지 · 라벨 디자인',
+        client: '한미P&B',
+        designer: 'PIUM',
+        isBest: false,
+        isNew: true,
+        category: 'package',
+    },
+    {
+        id: '69',
+        title: '사슴태반 프리미엄 라벨',
+        thumbnail: '/portfolio/패키지/한미 사슴태반/사슴태반라벨.jpg',
+        workType: '라벨 디자인',
+        client: '한미P&B',
+        designer: 'PIUM',
+        isBest: false,
+        isNew: true,
+        category: 'package',
+    },
 ];
 
 // ----- 카테고리와 묶음 (리뉴얼 기획서 7장) -----
