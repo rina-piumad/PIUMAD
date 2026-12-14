@@ -34,7 +34,7 @@ export default function ProcessSteps() {
                     </svg>
                     <h3>시안 제작</h3>
                     <p>
-                        결제 후 <mark>1~3일 안에</mark> 첫 시안을 전달합니다.
+                        결제 후 <mark>1~2일 안에</mark> 첫 시안을 전달합니다.
                     </p>
                 </li>
                 <li className={styles.step}>
@@ -47,7 +47,7 @@ export default function ProcessSteps() {
                     </svg>
                     <h3>수정 · 확정</h3>
                     <p>
-                        피드백을 반영해 다듬습니다. <mark>기본 2회 수정</mark> 포함.
+                        피드백을 반영해 다듬습니다.
                     </p>
                 </li>
                 <li className={styles.step}>

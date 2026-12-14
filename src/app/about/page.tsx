@@ -53,12 +53,8 @@ export default function AboutPage() {
                                 <span className={styles.statLabel}>화성에서 시작</span>
                             </div>
                             <div className={styles.statItem}>
-                                <span className={styles.statNumber}>1–3일</span>
+                                <span className={styles.statNumber}>1–2일</span>
                                 <span className={styles.statLabel}>첫 시안 전달</span>
-                            </div>
-                            <div className={styles.statItem}>
-                                <span className={styles.statNumber}>2회</span>
-                                <span className={styles.statLabel}>기본 수정 포함</span>
                             </div>
                         </div>
                     </div>
@@ -154,13 +150,13 @@ export default function AboutPage() {
                         <div className={styles.processStep}>
                             <span className={styles.stepNumber}>02</span>
                             <h3>시안 제작</h3>
-                            <p>결제 완료 후 1~3일 내 시안을 제작하여 전달드립니다.</p>
+                            <p>결제 완료 후 1~2일 내 시안을 제작하여 전달드립니다.</p>
                         </div>
                         <div className={styles.processArrow}>→</div>
                         <div className={styles.processStep}>
                             <span className={styles.stepNumber}>03</span>
                             <h3>수정 & 확정</h3>
-                            <p>피드백을 반영하여 수정 작업을 진행합니다. (기본 2회 수정)</p>
+                            <p>피드백을 반영하여 수정 작업을 진행합니다.</p>
                         </div>
                         <div className={styles.processArrow}>→</div>
                         <div className={styles.processStep}>
