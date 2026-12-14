@@ -103,7 +103,7 @@
 
 .heroGrid {
     display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: 1fr 1fr;
     gap: 48px;
     align-items: center;
     padding-top: 84px;
@@ -159,81 +159,15 @@
     gap: 12px;
 }
 
-.collage {
-    position: relative;
-    height: 520px;
-}
-
-.collage figure {
-    position: absolute;
+/* 제품 사진: 배경이 투명한 이미지라 남색 위에 제품만 놓인다 */
+.heroVisual {
     margin: 0;
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.55);
-    background: #fff;
-    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.collage img {
+.heroVisual img {
     display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.collage figcaption {
-    position: absolute;
-    left: 12px;
-    bottom: 12px;
-    background: rgba(22, 31, 61, 0.82);
-    color: #fff;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 6px 12px;
-    border-radius: 999px;
-}
-
-.c1 {
-    width: 62%;
-    aspect-ratio: 4 / 3;
-    top: 28px;
-    right: 8px;
-    transform: rotate(3deg);
-}
-
-.c1 figcaption {
-    left: auto;
-    right: 12px;
-}
-
-.c2 {
-    width: 46%;
-    aspect-ratio: 1;
-    left: 0;
-    top: 26%;
-    transform: rotate(-5deg);
-    z-index: 2;
-}
-
-.c3 {
-    width: 44%;
-    aspect-ratio: 4 / 3;
-    right: 6%;
-    bottom: 0;
-    transform: rotate(-2deg);
-    z-index: 3;
-}
-
-.collage:hover .c1 {
-    transform: rotate(1deg) translateY(-6px);
-}
-
-.collage:hover .c2 {
-    transform: rotate(-2deg) translateY(-6px);
-}
-
-.collage:hover .c3 {
-    transform: rotate(0) translateY(-6px);
+    height: auto;
 }
 
 /* 수치 띠: 누적 작업물은 확인 전까지 빼고 3칸 (기획서 13장 1번) */
@@ -765,11 +699,6 @@
         padding-top: 56px;
     }
 
-    .collage {
-        height: 440px;
-        max-width: 560px;
-    }
-
     .work {
         grid-template-columns: repeat(3, 1fr);
         grid-auto-rows: 240px;
@@ -811,14 +740,6 @@
         justify-content: center;
         padding: 0 16px;
         font-size: 15px;
-    }
-
-    .collage {
-        height: 340px;
-    }
-
-    .c1 {
-        top: 0;
     }
 
     .stat {
@@ -922,7 +843,6 @@
     .btn,
     .tile img,
     .tileInfo,
-    .collage figure,
     .svcList a,
     .chip {
         transition: none;

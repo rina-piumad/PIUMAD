@@ -1,22 +1,12 @@
 // 메인 히어로 + 수치 띠. 제목이 메인의 유일한 h1 (리뉴얼 기획서 5장 2·3번)
 
 import Link from 'next/link';
-import ThumbImage from '@/components/ui/ThumbImage';
-import { allPortfolioItems } from '@/data/portfolioData';
 import styles from './home.module.css';
-
-// 대표 작업 사진 3장 (목업과 같은 작업)
-const COLLAGE = [
-    { id: '49', caption: '소담김밥 · 네온사인', className: styles.c1 },
-    { id: '55', caption: '라움뮤직 · 로고', className: styles.c2 },
-    { id: '44', caption: '창립 70주년 · 리플렛', className: styles.c3 },
-];
 
 // 누적 작업물(161+)은 사실 확인 전까지 뺀다 (기획서 13장 1번)
 const STATS = [
     { value: '2022~', label: '화성에서 시작한 디자인 스튜디오' },
-    { value: '1–3일', label: '첫 시안 전달' },
-    { value: '2회', label: '기본 수정 포함' },
+    { value: '1–2일', label: '첫 시안 전달' },
 ];
 
 export default function Hero() {
@@ -46,18 +36,15 @@ export default function Hero() {
                     </div>
                 </div>
 
-                <div className={styles.collage} aria-label="대표 작업물">
-                    {COLLAGE.map(({ id, caption, className }) => {
-                        const item = allPortfolioItems.find((p) => p.id === id);
-                        if (!item) return null;
-                        return (
-                            <figure key={id} className={className}>
-                                <ThumbImage src={item.thumbnail} alt={`${item.title} 실제 작업물`} eager />
-                                <figcaption>{caption}</figcaption>
-                            </figure>
-                        );
-                    })}
-                </div>
+                <figure className={styles.heroVisual}>
+                    <img
+                        src="/image/hero-products.webp"
+                        alt="피움디자인 인쇄물 — 리플렛, 선물 상자, 쇼핑백, 명함, 책자"
+                        width={1339}
+                        height={990}
+                        fetchPriority="high"
+                    />
+                </figure>
             </div>
 
             <div className={styles.stats}>
