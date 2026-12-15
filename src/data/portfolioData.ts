@@ -549,7 +549,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     },
     {
         id: '39',
-        featured: 10,
+        featured: 11,
         title: '봉담읍둘레길 스토리 발굴',
         thumbnail: '/portfolio/리플렛/봉담읍둘레길 스토리 발굴.jpg',
         workType: '리플렛 디자인',
@@ -591,7 +591,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     },
     {
         id: '42',
-        featured: 3,
+        featured: 4,
         title: '전주기전대학 일자리플러스센터',
         thumbnail: '/portfolio/리플렛/전주기전대학 일자리플러스센터.jpg',
         workType: '리플렛 디자인',
@@ -616,7 +616,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     },
     {
         id: '44',
-        featured: 7,
+        featured: 8,
         title: '창립70주년 리플렛',
         thumbnail: '/portfolio/리플렛/창립70주년.jpg',
         workType: '리플렛 디자인',
@@ -647,7 +647,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     // 카탈로그 • 책자 - 금천구아동친화예산서
     {
         id: '46',
-        featured: 4,
+        featured: 5,
         tile: 'wide',
         title: '금천구 아동친화 예산서',
         thumbnail: '/portfolio/카탈로그/금천구아동친화예산서/스크린샷 2026-01-06 143340.jpg',
@@ -665,7 +665,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     // 카탈로그 • 책자 - 기배동 주민총회 (슬라이드)
     {
         id: '47',
-        featured: 11,
+        featured: 12,
         title: '기배동 주민총회',
         thumbnail: '/portfolio/카탈로그/기배동 주민총회/기배동주민총회.jpg',
         images: [
@@ -702,7 +702,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     // 상패
     {
         id: '57',
-        featured: 9,
+        featured: 10,
         title: '63골프친구들 상패',
         thumbnail: '/portfolio/상패/63골프친구들/화면 캡처 2026-01-08 134204.jpg',
         workType: '상패 디자인',
@@ -716,7 +716,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     // LOGO 디자인
     {
         id: '55',
-        featured: 2,
+        featured: 3,
         title: '라움뮤직 로고',
         thumbnail: '/portfolio/LOGO/라움뮤직/라움뮤직-01.jpg',
         images: [
@@ -733,7 +733,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     },
     {
         id: '56',
-        featured: 6,
+        featured: 7,
         title: '하이안코리아 로고',
         thumbnail: '/portfolio/LOGO/하이안코리아/하이안코리아-02.jpg',
         workType: 'LOGO 디자인',
@@ -765,7 +765,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     },
     {
         id: '50',
-        featured: 5,
+        featured: 6,
         title: '용당2동 사인',
         thumbnail: '/portfolio/SIGN/용당2동.jpg',
         images: [
@@ -782,7 +782,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     },
     {
         id: '51',
-        featured: 8,
+        featured: 9,
         title: '청라김밥 사인',
         thumbnail: '/portfolio/SIGN/청라김밥.jpg',
         images: [
@@ -976,7 +976,7 @@ export const allPortfolioItems: PortfolioItem[] = [
     },
     {
         id: '66',
-        featured: 12,
+        featured: 13,
         title: '산양유 초유 단백질 패키지',
         thumbnail: '/portfolio/패키지/산양유 초유 단백질/산양유초유.jpg',
         images: [
@@ -1347,17 +1347,22 @@ export const allPortfolioItems: PortfolioItem[] = [
     // ----- 2026.12.15 거래처 폴더에서 추가한 작업 -----
     {
         id: '89',
+        featured: 2,
+        tile: 'big',
         title: '명장 김자반 · 돌자반 패키지 시리즈',
-        thumbnail: '/portfolio/패키지/김자반/김자반.jpg',
+        thumbnail: '/portfolio/패키지/김자반/김자반목업.jpg',
         images: [
-            '/portfolio/패키지/김자반/김자반.jpg',
-            '/portfolio/패키지/김자반/김자반1.jpg',
-            '/portfolio/패키지/김자반/김자반2.jpg',
-            '/portfolio/패키지/김자반/김자반3.jpg',
-            '/portfolio/패키지/김자반/김자반4.jpg',
-            '/portfolio/패키지/김자반/김자반5.jpg',
-            '/portfolio/패키지/김자반/김자반6.jpg',
-            '/portfolio/패키지/김자반/김자반7.jpg',
+            '/portfolio/패키지/김자반/김자반목업.jpg',
+            '/portfolio/패키지/김자반/김자반목업1.jpg',
+            '/portfolio/패키지/김자반/김자반목업2.jpg',
+            '/portfolio/패키지/김자반/김자반목업3.jpg',
+            '/portfolio/패키지/김자반/김자반목업4.jpg',
+            '/portfolio/패키지/김자반/김자반목업5.jpg',
+            '/portfolio/패키지/김자반/김자반목업6.jpg',
+            '/portfolio/패키지/김자반/김자반목업7.jpg',
+            '/portfolio/패키지/김자반/김자반목업8.jpg',
+            '/portfolio/패키지/김자반/김자반전개도1.jpg',
+            '/portfolio/패키지/김자반/김자반전개도2.jpg',
         ],
         workType: '패키지 디자인',
         client: '명장 김자반',
