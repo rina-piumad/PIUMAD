@@ -46,7 +46,7 @@ export default function WorkGrid() {
             <div className={styles.secHead}>
                 <div>
                     <span className={styles.eyebrow}>Selected Work</span>
-                    <h2 className={styles.h2}>주요 프로젝트</h2>
+                    <h2 className={`${styles.h2} ${styles.h2Sans}`}>주요 프로젝트</h2>
                 </div>
                 <div className={`${styles.chips} ${styles.chipsScroll}`} role="group" aria-label="작업 분야 필터">
                     {chips.map((c) => (

@@ -46,6 +46,12 @@
     color: inherit;
 }
 
+/* 고딕체 제목 (메인 '주요 프로젝트') */
+.h2Sans {
+    font-family: var(--pium-sans);
+    font-weight: 800;
+}
+
 .lead {
     color: var(--pium-mute);
     font-size: 17px;
