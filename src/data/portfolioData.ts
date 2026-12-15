@@ -669,7 +669,7 @@ export const allPortfolioItems: PortfolioItem[] = [
         ],
         workType: '카탈로그 디자인',
         client: '금천구',
-        date: '2023-01',
+        date: '2021-01',
         designer: 'PIUM',
         isBest: false,
         isNew: true,
