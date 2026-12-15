@@ -108,7 +108,9 @@ function readView(group: string | null, category: string | null): View {
 
 const ITEMS_PER_PAGE = 12;
 
-const byLatest = (a: PortfolioItem, b: PortfolioItem) => parseInt(b.id) - parseInt(a.id);
+// 최신순: 제작 시기(date) 내림차순, 같으면 나중에 올린 것(id 큰 것) 먼저
+const byLatest = (a: PortfolioItem, b: PortfolioItem) =>
+    b.date.localeCompare(a.date) || parseInt(b.id) - parseInt(a.id);
 
 function PortfolioContent() {
     const searchParams = useSearchParams();

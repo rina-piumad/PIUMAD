@@ -121,6 +121,10 @@ export default function PortfolioDetailPage() {
                                 <span className={styles.metaValue}>{portfolio.client}</span>
                             </li>
                             <li>
+                                <span className={styles.metaLabel}>○ 제작 시기</span>
+                                <span className={styles.metaValue}>{portfolio.date.replace('-', '. ')}</span>
+                            </li>
+                            <li>
                                 <span className={styles.metaLabel}>○ 디자이너</span>
                                 <span className={styles.metaValue}>{portfolio.designer}</span>
                             </li>
