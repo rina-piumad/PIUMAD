@@ -809,6 +809,22 @@ export const allPortfolioItems: PortfolioItem[] = [
         category: 'leaflet',
     },
     {
+        id: '88',
+        title: '화성문화원 2025 리플렛',
+        thumbnail: '/portfolio/리플렛/화성문화원2025/화성문화원2025.jpg',
+        images: [
+            '/portfolio/리플렛/화성문화원2025/화성문화원2025.jpg',
+            '/portfolio/리플렛/화성문화원2025/화성문화원20251.jpg',
+            '/portfolio/리플렛/화성문화원2025/화성문화원20252.jpg',
+        ],
+        workType: '6단 리플렛 디자인',
+        client: '화성문화원',
+        designer: 'PIUM',
+        isBest: false,
+        isNew: true,
+        category: 'leaflet',
+    },
+    {
         id: '60',
         title: '정선군 치매안심센터 리플렛',
         thumbnail: '/portfolio/리플렛/정선군 치매안심센터/정선치매리플렛.jpg',
