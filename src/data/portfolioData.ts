@@ -1739,9 +1739,9 @@ export function getItemsByGroup(group: CategoryGroupId): PortfolioItem[] {
     return allPortfolioItems.filter(item => ids.includes(item.category));
 }
 
-// 메인 노출 작업 (featured 순서대로). 앞에서 몇 개 자르던 방식을 대체한다.
+// 메인 노출 작업: featured 가 붙은 작업을 올린 순서(최근 업로드 = id 큰 것 먼저)대로
 export function getFeaturedItems(): PortfolioItem[] {
     return allPortfolioItems
         .filter(item => item.featured !== undefined)
-        .sort((a, b) => (a.featured ?? 0) - (b.featured ?? 0));
+        .sort((a, b) => parseInt(b.id) - parseInt(a.id));
 }
