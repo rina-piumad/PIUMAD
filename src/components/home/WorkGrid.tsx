@@ -72,7 +72,7 @@ export default function WorkGrid() {
                     const sizeClass = size === 'big' ? styles.tileBig : size === 'wide' ? styles.tileWide : '';
                     return (
                         <Link key={item.id} href={`/portfolio/${item.id}`} className={`${styles.tile} ${sizeClass}`}>
-                            <ThumbImage src={item.thumbnail} alt={item.title} />
+                            <ThumbImage src={item.thumbnail} alt={`${item.title} - ${item.workType} (${item.client})`} />
                             <span className={styles.tileTag}>{tag}</span>
                             <span className={styles.tileInfo}>
                                 <span>

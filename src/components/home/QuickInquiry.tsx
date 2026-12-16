@@ -9,14 +9,15 @@ import { siteInfo } from '@/data/siteInfo';
 import { KakaoIcon } from '@/components/common/icons';
 import styles from './home.module.css';
 
-const ITEMS = ['로고', '간판', '명함', '리플렛·전단', '책자', '현수막', '기타'];
-const DEFAULT_HINT = '선택한 내용이 복사되어 채팅방에 바로 붙여넣을 수 있습니다';
+const ITEMS = ['로고', '명함', '패키지', '라벨', '쇼핑백', '리플렛·전단', '책자', '포스터', '현수막', '간판', '상패', '기타'];
+const DEFAULT_HINT = '버튼을 누르면 문의 내용이 자동으로 복사됩니다';
 
 export default function QuickInquiry() {
     const [picked, setPicked] = useState<string[]>([]);
     const [memo, setMemo] = useState('');
     const [hint, setHint] = useState(DEFAULT_HINT);
     const [fallback, setFallback] = useState<string | null>(null);
+    const [copied, setCopied] = useState(false);
 
     const toggle = (item: string) =>
         setPicked((prev) => (prev.includes(item) ? prev.filter((p) => p !== item) : [...prev, item]));
@@ -37,8 +38,8 @@ export default function QuickInquiry() {
         if (typeof navigator !== 'undefined' && navigator.clipboard && window.isSecureContext) {
             navigator.clipboard.writeText(msg).then(() => {
                 setFallback(null);
-                setHint('문의 내용이 복사되었습니다. 채팅방에 붙여넣어 주세요.');
-                window.setTimeout(() => setHint(DEFAULT_HINT), 3000);
+                setCopied(true);
+                setHint('✓ 복사 완료! 카카오톡 채팅방 입력창을 길게 눌러 \'붙여넣기\' 해 주세요.');
             }, showFallback);
         } else {
             showFallback();
@@ -77,6 +78,12 @@ export default function QuickInquiry() {
                 onChange={(e) => setMemo(e.target.value)}
             />
 
+            <ol className={styles.kakaoSteps} aria-label="카카오톡 문의 방법">
+                <li><span>품목을 고르고 요청 내용을 적어 주세요.</span></li>
+                <li><span>아래 버튼을 누르면 문의 내용이 <b>자동으로 복사</b>되고 카카오톡 채널이 열립니다.</span></li>
+                <li><span>채팅방 입력창을 <b>길게 눌러 &lsquo;붙여넣기&rsquo;</b>한 뒤 보내 주세요. (PC는 Ctrl+V)</span></li>
+            </ol>
+
             <a
                 className={`${styles.btn} ${styles.kakaoBtn}`}
                 href={siteInfo.kakao}
@@ -87,7 +94,7 @@ export default function QuickInquiry() {
                 <KakaoIcon />
                 카카오톡으로 문의 보내기
             </a>
-            <div className={styles.hint} role="status">
+            <div className={`${styles.hint} ${copied ? styles.hintDone : ''}`} role="status">
                 {hint}
             </div>
             {fallback && <div className={styles.fallback}>{fallback}</div>}

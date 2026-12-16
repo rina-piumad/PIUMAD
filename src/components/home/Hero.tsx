@@ -1,12 +1,17 @@
 // 메인 히어로 + 수치 띠. 제목이 메인의 유일한 h1 (리뉴얼 기획서 5장 2·3번)
 
 import Link from 'next/link';
+import { allPortfolioItems } from '@/data/portfolioData';
 import styles from './home.module.css';
 
-// 누적 작업물(161+)은 사실 확인 전까지 뺀다 (기획서 13장 1번)
+// 등록 프로젝트 수는 포트폴리오 데이터에서 센다 (5 단위로 내림해 '105+'처럼 표시)
+const projectCount = Math.floor(allPortfolioItems.length / 5) * 5;
+
 const STATS = [
-    { value: '2022~', label: '화성에서 시작한 디자인 스튜디오' },
-    { value: '1–2일', label: '첫 시안 전달' },
+    { value: '2022', label: '피움디자인 설립' },
+    { value: `${projectCount}+`, label: '등록 프로젝트' },
+    { value: '1~2일', label: '첫 시안 전달' },
+    { value: 'ONE STOP', label: '디자인부터 제작까지' },
 ];
 
 export default function Hero() {
@@ -24,7 +29,9 @@ export default function Hero() {
                         순간을 디자인합니다
                     </h1>
                     <p className={styles.heroSub}>
-                        로고부터 간판, 명함, 리플렛까지. 가게와 기관의 첫인상을 피움디자인이 정성스럽게 만들어 드립니다.
+                        브랜드 디자인부터 패키지, 인쇄 홍보물까지.
+                        <br />
+                        기업과 공공기관에 필요한 디자인을 기획부터 제작까지 함께합니다.
                     </p>
                     <div className={styles.heroCta}>
                         <Link className={`${styles.btn} ${styles.btnGold}`} href="#contact">

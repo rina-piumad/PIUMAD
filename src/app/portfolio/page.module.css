@@ -705,6 +705,7 @@
 
 .filterRow {
     display: flex;
+    max-width: 100%;
     flex-wrap: wrap;
     gap: 8px;
     justify-content: center;
@@ -721,6 +722,7 @@
     color: var(--pium-mute);
     font-size: 15px;
     font-weight: 600;
+    white-space: nowrap;
     transition: border-color 0.2s, color 0.2s, background 0.2s;
 }
 
@@ -818,6 +820,22 @@
     }
 
     .subRow {
+        flex-wrap: nowrap;
+        overflow-x: auto;
         justify-content: flex-start;
+        margin: 18px -16px 0;
+        padding: 16px 16px 4px;
+        scrollbar-width: none;
+        gap: 4px 16px;
+    }
+
+    .subPill {
+        flex: none;
+        white-space: nowrap;
+    }
+
+    .filterRow::-webkit-scrollbar,
+    .subRow::-webkit-scrollbar {
+        display: none;
     }
 }

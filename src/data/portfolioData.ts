@@ -354,37 +354,37 @@ export const allPortfolioItems: PortfolioItem[] = [
         id: '24',
         title: '프리미엄 쇼핑백 디자인',
         thumbnail: '/portfolio/쇼핑백/Gemini_Generated_Image_3rjg3b3rjg3b3rjg.jpg',
-        workType: '홍보물품 디자인',
+        workType: '쇼핑백 디자인',
         client: '군포시',
         date: '2024-08',
         designer: 'PIUM',
         isBest: false,
         isNew: true,
-        category: 'goods',
+        category: 'shoppingbag',
     },
     {
         id: '25',
         title: '모던 쇼핑백 디자인',
         thumbnail: '/portfolio/쇼핑백/Gemini_Generated_Image_6bmctp6bmctp6bmc.jpg',
-        workType: '홍보물품 디자인',
+        workType: '쇼핑백 디자인',
         client: '금천구',
         date: '2026-01',
         designer: 'PIUM',
         isBest: false,
         isNew: true,
-        category: 'goods',
+        category: 'shoppingbag',
     },
     {
         id: '26',
         title: '클래식 쇼핑백 디자인',
         thumbnail: '/portfolio/쇼핑백/Gemini_Generated_Image_j0mon2j0mon2j0mo.jpg',
-        workType: '홍보물품 디자인',
+        workType: '쇼핑백 디자인',
         client: '드림문해스터디',
         date: '2023-09',
         designer: 'PIUM',
         isBest: false,
         isNew: true,
-        category: 'goods',
+        category: 'shoppingbag',
     },
     // 전단지
     {
@@ -1694,10 +1694,11 @@ export const allPortfolioItems: PortfolioItem[] = [
     },
 ];
 
-// ----- 카테고리와 묶음 (리뉴얼 기획서 7장) -----
+// ----- 카테고리와 묶음 (서비스 6분야) -----
 // 건수는 화면에서 데이터로 직접 센다 (고정 숫자를 쓰지 않음).
+// 묶음(group) = 메인 서비스·포트폴리오 상단 필터, 카테고리 = 포트폴리오 세부 필터.
 
-export type CategoryGroupId = 'brand' | 'sign' | 'print' | 'online';
+export type CategoryGroupId = 'brand' | 'package' | 'editorial' | 'ad' | 'sign' | 'online';
 
 export interface PortfolioCategory {
     id: string;
@@ -1706,25 +1707,35 @@ export interface PortfolioCategory {
 }
 
 export const portfolioCategories: PortfolioCategory[] = [
-    { id: 'logo', label: '로고', group: 'brand' },
+    { id: 'logo', label: '로고 · CI·BI', group: 'brand' },
     { id: 'namecard', label: '명함', group: 'brand' },
-    { id: 'plaque', label: '상패', group: 'brand' },
-    { id: 'package', label: '패키지', group: 'brand' },
-    { id: 'sign', label: '간판', group: 'sign' },
-    { id: 'banner', label: '현수막', group: 'sign' },
-    { id: 'leaflet', label: '리플렛', group: 'print' },
-    { id: 'flyer', label: '전단지 · 포스터', group: 'print' },
-    { id: 'catalog', label: '카탈로그 · 책자', group: 'print' },
+    { id: 'package', label: '단상자 · 파우치 · 라벨', group: 'package' },
+    { id: 'shoppingbag', label: '쇼핑백', group: 'package' },
+    { id: 'leaflet', label: '리플렛 · 브로슈어', group: 'editorial' },
+    { id: 'catalog', label: '카탈로그 · 책자', group: 'editorial' },
+    { id: 'flyer', label: '포스터 · 전단지', group: 'ad' },
+    { id: 'banner', label: '현수막', group: 'ad' },
+    { id: 'sign', label: '간판 · 네온사인 · 안내판', group: 'sign' },
     { id: 'cardnews', label: '카드뉴스 · SNS', group: 'online' },
+    { id: 'plaque', label: '상패', group: 'online' },
     { id: 'goods', label: '홍보 물품', group: 'online' },
 ];
 
 export const categoryGroups: { id: CategoryGroupId; label: string; summary: string }[] = [
-    { id: 'brand', label: '브랜드', summary: '로고 · 명함 · 상패 · 패키지' },
-    { id: 'sign', label: '간판 · 사인', summary: '간판 · 네온사인 · 현수막' },
-    { id: 'print', label: '인쇄 홍보물', summary: '리플렛 · 전단지 · 포스터 · 카탈로그 · 책자' },
-    { id: 'online', label: '온라인 · 굿즈', summary: '카드뉴스 · SNS 콘텐츠 · 홍보 물품' },
+    { id: 'brand', label: '브랜딩', summary: '로고 · CI·BI · 명함' },
+    { id: 'package', label: '패키지 디자인', summary: '단상자 · 파우치 · 라벨 · 쇼핑백' },
+    { id: 'editorial', label: '편집 디자인', summary: '리플렛 · 브로슈어 · 카탈로그 · 책자' },
+    { id: 'ad', label: '광고 디자인', summary: '포스터 · 전단지 · 현수막' },
+    { id: 'sign', label: '간판 · 사인', summary: '간판 · 네온사인 · 안내판' },
+    { id: 'online', label: '온라인 · 굿즈', summary: '카드뉴스 · SNS · 상패 · 홍보 물품' },
 ];
+
+// 예전 묶음 주소(?group=print)로 들어와도 같은 분야로 보낸다
+const LEGACY_GROUPS: Record<string, CategoryGroupId> = { print: 'editorial' };
+
+export function normalizeGroupId(value: string | null): string | null {
+    return value && LEGACY_GROUPS[value] ? LEGACY_GROUPS[value] : value;
+}
 
 export function isCategoryGroupId(value: string | null): value is CategoryGroupId {
     return categoryGroups.some(g => g.id === value);
@@ -1740,6 +1751,23 @@ export function getItemsByGroup(group: CategoryGroupId): PortfolioItem[] {
 }
 
 // 메인 노출 작업: featured 가 붙은 작업을 올린 순서(최근 업로드 = id 큰 것 먼저)대로
+/** 같은 카테고리 → 같은 분야 순으로, 최신 작업부터 관련 작업을 고른다 */
+export function getRelatedItems(item: PortfolioItem, limit = 4): PortfolioItem[] {
+    const group = getCategory(item.category)?.group;
+    const latest = (a: PortfolioItem, b: PortfolioItem) =>
+        b.date.localeCompare(a.date) || parseInt(b.id) - parseInt(a.id);
+    const others = allPortfolioItems.filter(p => p.id !== item.id);
+    const same = others.filter(p => p.category === item.category).sort(latest);
+    const near = others.filter(p => p.category !== item.category && getCategory(p.category)?.group === group).sort(latest);
+    return [...same, ...near].slice(0, limit);
+}
+
+/** 기본 디자인 설명 (관리자에서 설명을 따로 쓰지 않은 작업) */
+export function defaultDescription(item: PortfolioItem): string {
+    const who = item.client && item.client !== '샘플 디자인' ? `${item.client}의 ` : '';
+    return `${who}${item.workType} 작업입니다. 기획부터 디자인, 인쇄·제작까지 피움디자인이 함께했습니다.`;
+}
+
 export function getFeaturedItems(): PortfolioItem[] {
     return allPortfolioItems
         .filter(item => item.featured !== undefined)

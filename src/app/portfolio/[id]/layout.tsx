@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { allPortfolioItems } from '@/data/portfolioData';
+import { allPortfolioItems, defaultDescription, getCategory } from '@/data/portfolioData';
+import { getContent } from '@/lib/content/store';
 
 type Props = {
     children: React.ReactNode;
@@ -19,12 +20,18 @@ export async function generateMetadata({ params }: Omit<Props, 'children'>): Pro
     const item = allPortfolioItems.find((p) => p.id === id);
     if (!item) return {};
 
-    const description = `${item.client} - ${item.workType} | 피움디자인 포트폴리오`;
+    const { desc } = await getContent();
+    const text = (desc[id] || defaultDescription(item)).replace(/\s+/g, ' ').slice(0, 120);
+    const category = getCategory(item.category)?.label ?? item.workType;
+    const description = `${item.title} (${item.client}) - ${text}`;
     return {
-        title: { absolute: `${item.title} | 피움디자인` },
+        title: { absolute: `${item.title} - ${category} | 피움디자인` },
         description,
+        keywords: [item.workType, category, item.client, '피움디자인', '화성 디자인'],
         alternates: { canonical: `/portfolio/${item.id}` },
         openGraph: {
+            type: 'article',
+            url: `/portfolio/${item.id}`,
             title: `${item.title} | 피움디자인`,
             description,
             images: [{ url: encodeURI(item.thumbnail), alt: item.title }],

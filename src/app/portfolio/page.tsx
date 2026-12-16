@@ -15,6 +15,7 @@ import {
     getCategory,
     getItemsByGroup,
     isCategoryGroupId,
+    normalizeGroupId,
     portfolioCategories,
     type CategoryGroupId,
     type PortfolioItem,
@@ -57,7 +58,7 @@ function CatalogCard({ item, index, showBest = false }: { item: CatalogItem, ind
             <div className={styles.imageWrapper}>
                 <ThumbImage
                     src={images[currentImageIndex]}
-                    alt={item.title}
+                    alt={`${item.title} - ${item.workType}`}
                     className={styles.cardImage}
                     eager={index !== undefined && index < 3}
                 />
@@ -102,7 +103,8 @@ type View =
 
 function readView(group: string | null, category: string | null): View {
     if (category && getCategory(category)) return { kind: 'category', category };
-    if (isCategoryGroupId(group)) return { kind: 'group', group };
+    const g = normalizeGroupId(group);
+    if (isCategoryGroupId(g)) return { kind: 'group', group: g };
     return { kind: 'all' };
 }
 

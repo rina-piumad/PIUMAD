@@ -1,5 +1,6 @@
 // 메인 페이지 (리뉴얼 기획서 5장)
-// 무엇을 하는 곳인지 → 실제 작업 → 서비스·진행 방식 → 문의 순서. 서버에서 바로 그린다.
+// 무엇을 하는 곳인지 → 실제 작업 → 서비스 → 고객사 → 진행 방식 → FAQ → 문의 순서. 서버에서 바로 그린다.
+// 고객사 로고·FAQ는 관리자에서 고친 내용(저장소)을 쓰고, 저장하면 이 페이지를 새로 만든다.
 
 import { Layout } from '@/components/layout';
 import Hero from '@/components/home/Hero';
@@ -8,10 +9,14 @@ import WorkGrid from '@/components/home/WorkGrid';
 import ServiceList from '@/components/home/ServiceList';
 import ProcessSteps from '@/components/home/ProcessSteps';
 import QuickInquiry from '@/components/home/QuickInquiry';
+import Clients from '@/components/home/Clients';
+import Faq from '@/components/home/Faq';
+import { getContent } from '@/lib/content/store';
 import styles from '@/components/home/home.module.css';
 import { siteInfo } from '@/data/siteInfo';
 
-export default function Home() {
+export default async function Home() {
+    const { faq, clients } = await getContent();
     return (
         <Layout>
             <div className={styles.page}>
@@ -28,8 +33,14 @@ export default function Home() {
                     <ServiceList />
                 </section>
 
+                <Clients clients={clients} />
+
                 <section id="process" className={styles.block}>
                     <ProcessSteps />
+                </section>
+
+                <section id="faq" className={`${styles.block} ${styles.svc}`}>
+                    <Faq items={faq} />
                 </section>
 
                 <section id="contact" className={`${styles.block} ${styles.contact}`}>

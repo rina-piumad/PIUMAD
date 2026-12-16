@@ -7,12 +7,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-const THUMB_SOURCE_RE = /^\/(portfolio|main-slides|about)\/.+\.(jpe?g|png)$/i;
+import { thumbSrc } from './thumbSrc';
 
-/** '/portfolio/명함/a.jpg' → '/_thumbs/portfolio/명함/a.jpg.webp' (대상이 아니면 원본 경로) */
-export function thumbSrc(src: string): string {
-    return THUMB_SOURCE_RE.test(src) ? `/_thumbs${src}.webp` : src;
-}
+export { thumbSrc };
 
 interface ThumbImageProps {
     src: string;

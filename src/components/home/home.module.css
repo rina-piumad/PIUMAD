@@ -156,7 +156,8 @@
     margin: 26px 0 36px !important;
     font-size: 18px;
     color: rgba(255, 255, 255, 0.72);
-    max-width: 500px;
+    max-width: 580px;
+    text-wrap: pretty;
 }
 
 .heroCta {
@@ -176,14 +177,14 @@
     height: auto;
 }
 
-/* 수치 띠: 누적 작업물은 확인 전까지 빼고 3칸 (기획서 13장 1번) */
+/* 수치 띠: 설립 · 등록 프로젝트 · 첫 시안 · 원스톱 4칸 */
 .stats {
     border-top: 1px solid rgba(234, 217, 182, 0.16);
 }
 
 .statsGrid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
 }
 
 .stat {
@@ -698,6 +699,161 @@
     -webkit-user-select: all;
 }
 
+/* ----- 함께한 고객사 (회색 단색 로고) ----- */
+.clients {
+    padding: 72px 0;
+    border-bottom: 1px solid var(--pium-line);
+}
+
+.clientsHead {
+    text-align: center;
+    margin-bottom: 36px;
+}
+
+.clientsHead .lead {
+    margin: 10px auto 0;
+}
+
+.clientGrid {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+}
+
+.clientGrid li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 96px;
+    padding: 18px 20px;
+    border-radius: 14px;
+    background: #fff;
+    border: 1px solid var(--pium-line);
+}
+
+.clientGrid img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    /* 어떤 색 로고든 같은 회색 단색으로 */
+    filter: brightness(0);
+    opacity: 0.42;
+    transition: opacity 0.25s;
+}
+
+.clientGrid li:hover img {
+    opacity: 0.7;
+}
+
+/* ----- FAQ (아코디언) ----- */
+.faqGrid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 64px;
+    align-items: start;
+}
+
+.faqGrid .lead {
+    margin-top: 18px;
+}
+
+.faqList {
+    border-top: 1px solid var(--pium-navy);
+}
+
+.faqList details {
+    border-bottom: 1px solid var(--pium-line);
+}
+
+.faqList summary {
+    list-style: none;
+    cursor: pointer;
+    display: grid;
+    grid-template-columns: 1fr 28px;
+    gap: 16px;
+    align-items: center;
+    padding: 22px 4px;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.faqList summary::-webkit-details-marker {
+    display: none;
+}
+
+.faqList summary::after {
+    content: '+';
+    justify-self: end;
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--pium-gold-text);
+    transition: transform 0.25s;
+}
+
+.faqList details[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.faqList summary:hover {
+    color: var(--pium-navy);
+}
+
+.faqAnswer {
+    padding: 0 40px 24px 4px;
+    color: var(--pium-mute);
+    font-size: 16px;
+    line-height: 1.75;
+    white-space: pre-line;
+}
+
+/* 카카오톡 문의 안내 단계 */
+.kakaoSteps {
+    list-style: none;
+    padding: 14px 16px;
+    margin: 18px 0 0;
+    border-radius: 14px;
+    background: #FFF8D6;
+    border: 1px solid #F1E3A0;
+    display: grid;
+    gap: 6px;
+    counter-reset: ks;
+}
+
+.kakaoSteps li {
+    counter-increment: ks;
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    gap: 8px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #3C3415;
+}
+
+.kakaoSteps li::before {
+    content: counter(ks);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #3C1E1E;
+    color: #FEE500;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+}
+
+.hintDone {
+    color: #1f6b33;
+    font-weight: 700;
+    font-size: 13px;
+}
+
 /* ----- 화면 폭 ----- */
 @media (max-width: 1024px) {
     .heroGrid {
@@ -714,7 +870,12 @@
         grid-column: span 1;
     }
 
+    .clientGrid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
     .svcGrid,
+    .faqGrid,
     .contactGrid {
         grid-template-columns: 1fr;
         gap: 40px;
@@ -748,8 +909,23 @@
         font-size: 15px;
     }
 
-    .stat {
-        padding: 18px 0 18px 12px;
+    .statsGrid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .stat,
+    .stat:first-child {
+        padding: 16px 0 16px 14px;
+        border-left: 1px solid rgba(234, 217, 182, 0.16);
+    }
+
+    .stat:nth-child(odd) {
+        border-left: 0;
+        padding-left: 0;
+    }
+
+    .stat:nth-child(n + 3) {
+        border-top: 1px solid rgba(234, 217, 182, 0.16);
     }
 
     .stat b {
@@ -829,6 +1005,30 @@
 
     .steps {
         grid-template-columns: 1fr;
+    }
+
+    .clients {
+        padding: 56px 0;
+    }
+
+    .clientGrid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .clientGrid li {
+        height: 76px;
+        padding: 14px;
+    }
+
+    .faqList summary {
+        font-size: 16px;
+        padding: 18px 2px;
+    }
+
+    .faqAnswer {
+        padding: 0 8px 20px 2px;
+        font-size: 15px;
     }
 
     .stepNo {

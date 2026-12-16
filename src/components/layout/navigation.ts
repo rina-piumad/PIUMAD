@@ -16,5 +16,6 @@ export const mainNavigation: NavItem[] = [
 // 인쇄가이드는 상단 메뉴에서 빠지므로 푸터에서 연결한다
 export const footerNavigation: NavItem[] = [
     ...mainNavigation,
+    { label: '자주 묻는 질문', href: '/#faq' },
     { label: '인쇄가이드', href: '/print-guide' },
 ];

@@ -156,7 +156,7 @@ export default function AboutPage() {
                         <div className={styles.processStep}>
                             <span className={styles.stepNumber}>03</span>
                             <h3>수정 & 확정</h3>
-                            <p>피드백을 반영하여 수정 작업을 진행합니다.</p>
+                            <p>확정하실 때까지 횟수 제한 없이 수정합니다.</p>
                         </div>
                         <div className={styles.processArrow}>→</div>
                         <div className={styles.processStep}>

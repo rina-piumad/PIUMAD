@@ -1,5 +1,5 @@
 // 작업 과정 네 단계 + 일하는 방식 문구 (소개 페이지 내용과 같게)
-// "함께한 곳"은 기관·상호 공개 결정(기획서 13장 3번) 전까지 넣지 않는다.
+// 함께한 고객사는 별도 구역(Clients)에서 관리자 등록 로고로 보여 준다.
 
 import Link from 'next/link';
 import styles from './home.module.css';
@@ -12,7 +12,7 @@ export default function ProcessSteps() {
                     <span className={styles.eyebrow}>Process</span>
                     <h2 className={styles.h2}>상담부터 납품까지, 네 단계</h2>
                 </div>
-                <p className={styles.lead}>진행 방식과 수정 횟수를 미리 알려드립니다.</p>
+                <p className={styles.lead}>시안 수정은 확정하실 때까지 횟수 제한 없이 진행합니다.</p>
             </div>
 
             <ol className={styles.steps}>
@@ -47,7 +47,7 @@ export default function ProcessSteps() {
                     </svg>
                     <h3>수정 · 확정</h3>
                     <p>
-                        피드백을 반영해 다듬습니다.
+                        <mark>확정하실 때까지</mark> 횟수 제한 없이 수정합니다.
                     </p>
                 </li>
                 <li className={styles.step}>
