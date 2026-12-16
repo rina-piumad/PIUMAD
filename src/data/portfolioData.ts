@@ -1658,9 +1658,8 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '109',
         title: '우리아이 돌자반 패키지 (카레·바베큐)',
-        thumbnail: '/portfolio/패키지/김자반/우리아이돌자반시리즈.jpg',
+        thumbnail: '/portfolio/패키지/김자반/카레돌자반.jpg',
         images: [
-            '/portfolio/패키지/김자반/우리아이돌자반시리즈.jpg',
             '/portfolio/패키지/김자반/카레돌자반.jpg',
             '/portfolio/패키지/김자반/카레돌자반1.jpg',
             '/portfolio/패키지/김자반/바베큐돌자반.jpg',
