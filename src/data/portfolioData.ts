@@ -475,7 +475,12 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '34',
         title: '감정노동자 보호 리플렛',
-        thumbnail: '/portfolio/리플렛/감정노동자 보호.jpg',
+        thumbnail: '/portfolio/리플렛/감정노동자 보호/감정노동자 보호.jpg',
+        images: [
+            '/portfolio/리플렛/감정노동자 보호/감정노동자 보호.jpg',
+            '/portfolio/리플렛/감정노동자 보호/감정노동자 보호1.jpg',
+            '/portfolio/리플렛/감정노동자 보호/감정노동자 보호2.jpg',
+        ],
         workType: '리플렛 디자인',
         client: '금천구',
         date: '2026-01',
