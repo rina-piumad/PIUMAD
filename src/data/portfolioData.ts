@@ -556,7 +556,12 @@ export const allPortfolioItems: PortfolioItem[] = [
         id: '39',
         featured: 11,
         title: '봉담읍둘레길 스토리 발굴',
-        thumbnail: '/portfolio/리플렛/봉담읍둘레길 스토리 발굴.jpg',
+        thumbnail: '/portfolio/리플렛/봉담읍둘레길 스토리 발굴/봉담읍둘레길 스토리 발굴.jpg',
+        images: [
+            '/portfolio/리플렛/봉담읍둘레길 스토리 발굴/봉담읍둘레길 스토리 발굴.jpg',
+            '/portfolio/리플렛/봉담읍둘레길 스토리 발굴/봉담읍둘레길 스토리 발굴1.jpg',
+            '/portfolio/리플렛/봉담읍둘레길 스토리 발굴/봉담읍둘레길 스토리 발굴2.jpg',
+        ],
         workType: '리플렛 디자인',
         client: '봉담읍 주민자치회',
         date: '2024-12',
@@ -568,7 +573,12 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '40',
         title: '실감미디어 체험교실 리플렛',
-        thumbnail: '/portfolio/리플렛/실감미디어 체험교실.jpg',
+        thumbnail: '/portfolio/리플렛/실감미디어 체험교실/실감미디어 체험교실.jpg',
+        images: [
+            '/portfolio/리플렛/실감미디어 체험교실/실감미디어 체험교실.jpg',
+            '/portfolio/리플렛/실감미디어 체험교실/실감미디어 체험교실1.jpg',
+            '/portfolio/리플렛/실감미디어 체험교실/실감미디어 체험교실2.jpg',
+        ],
         workType: '리플렛 디자인',
         client: '전주교육대학교',
         date: '2025-01',
@@ -609,8 +619,13 @@ export const allPortfolioItems: PortfolioItem[] = [
     },
     {
         id: '43',
-        title: '전주기전대학 혁신역량캠퍼스',
-        thumbnail: '/portfolio/리플렛/전주기전대학 혁신역량캠퍼스.jpg',
+        title: '전주기전대학 혁신융합캠퍼스',
+        thumbnail: '/portfolio/리플렛/전주기전대학 혁신융합캠퍼스/전주기전대학 혁신융합캠퍼스.jpg',
+        images: [
+            '/portfolio/리플렛/전주기전대학 혁신융합캠퍼스/전주기전대학 혁신융합캠퍼스.jpg',
+            '/portfolio/리플렛/전주기전대학 혁신융합캠퍼스/전주기전대학 혁신융합캠퍼스1.jpg',
+            '/portfolio/리플렛/전주기전대학 혁신융합캠퍼스/전주기전대학 혁신융합캠퍼스2.jpg',
+        ],
         workType: '리플렛 디자인',
         client: '전주기전대학',
         date: '2024-02',
