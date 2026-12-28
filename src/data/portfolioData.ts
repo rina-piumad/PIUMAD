@@ -17,9 +17,9 @@ export interface PortfolioItem {
     category: string;
     detailImage?: string;
     guideImage?: string;
-    /** 메인 포트폴리오 구역에 나오는 순서 (작을수록 앞). 없으면 메인에 안 나옴. isBest와 별개 */
+    /** 대표 작업 표시 (사이트맵 우선순위에만 사용). 메인은 올린 순서로 자동 노출 */
     featured?: number;
-    /** 메인 타일 크기: big = 2×2, wide = 가로 2칸, 없으면 기본 */
+    /** (사용 안 함) 메인 타일 크기는 WorkGrid에서 자리 순서로 정함 */
     tile?: 'big' | 'wide';
     /** 기본 설명 대신 쓸 문구 (관리자에서 쓴 설명이 있으면 그쪽이 우선) */
     description?: string;
@@ -3364,7 +3364,6 @@ export function getItemsByGroup(group: CategoryGroupId): PortfolioItem[] {
     return allPortfolioItems.filter(item => ids.includes(item.category));
 }
 
-// 메인 노출 작업: featured 가 붙은 작업을 올린 순서(최근 업로드 = id 큰 것 먼저)대로
 /** 같은 카테고리 → 같은 분야 순으로, 최신 작업부터 관련 작업을 고른다 */
 export function getRelatedItems(item: PortfolioItem, limit = 4): PortfolioItem[] {
     const group = getCategory(item.category)?.group;
@@ -3383,8 +3382,7 @@ export function defaultDescription(item: PortfolioItem): string {
     return `${who}${item.workType} 작업입니다. 기획부터 디자인, 인쇄·제작까지 피움디자인이 함께했습니다.`;
 }
 
-export function getFeaturedItems(): PortfolioItem[] {
-    return allPortfolioItems
-        .filter(item => item.featured !== undefined)
-        .sort((a, b) => parseInt(b.id) - parseInt(a.id));
+/** 올린 순서대로 (최근 업로드 = id 큰 것 먼저). 메인 '주요 프로젝트'에 쓴다 */
+export function getItemsByUpload(): PortfolioItem[] {
+    return [...allPortfolioItems].sort((a, b) => parseInt(b.id) - parseInt(a.id));
 }
