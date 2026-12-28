@@ -117,6 +117,7 @@
 
     --pium-sans: 'Pretendard Variable', Pretendard, -apple-system, 'Segoe UI', 'Malgun Gothic', sans-serif;
     --pium-serif: var(--font-serif-kr, 'Noto Serif KR'), 'Nanum Myeongjo', Batang, serif;
+    --pium-heading: var(--pium-sans);   /* 본문 구역 제목·번호. 명조(serif)는 로고 글씨에만 */
     --pium-radius: 20px;
     --pium-wrap: 1240px;
 

@@ -13,12 +13,12 @@
 }
 
 .pageTitle {
-    font-family: var(--pium-serif);
+    font-family: var(--pium-heading);
     color: var(--pium-navy);
     font-size: 32px;
     font-weight: 700;
     margin: 0;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.035em;
 }
 
 .pageSubtitle {

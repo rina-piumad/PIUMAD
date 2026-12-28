@@ -10,7 +10,7 @@ export default function Clients({ clients }: { clients: ClientLogo[] }) {
             <div className={styles.wrap}>
                 <div className={styles.clientsHead}>
                     <span className={styles.eyebrow}>Clients</span>
-                    <h2 id="clients-title" className={`${styles.h2} ${styles.h2Sans}`}>
+                    <h2 id="clients-title" className={styles.h2}>
                         함께한 고객사
                     </h2>
                     <p className={styles.lead}>기업, 공공기관, 지역 가게와 함께 작업했습니다.</p>
