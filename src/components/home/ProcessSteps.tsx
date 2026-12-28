@@ -57,7 +57,7 @@ export default function ProcessSteps() {
                         <path d="M4 7l8 4 8-4M12 11v10" />
                     </svg>
                     <h3>최종 납품</h3>
-                    <p>확정 후 원본 파일을 전달하고, 인쇄·제작까지 이어집니다.</p>
+                    <p>시안이 확정되면 인쇄·제작까지 이어집니다.</p>
                 </li>
             </ol>
 
