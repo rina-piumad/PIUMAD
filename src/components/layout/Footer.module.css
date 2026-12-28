@@ -64,6 +64,21 @@
     color: var(--pium-gold-soft);
 }
 
+/* 여성기업 마크: 지정색(빨강·회색)을 그대로 쓰려고 흰 배지 위에 얹는다 */
+.cert {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 8px 14px;
+    background: #fff;
+    border-radius: 6px;
+}
+
+.cert img {
+    display: block;
+    width: auto;
+    height: 30px;
+}
+
 .copyright {
     margin-top: 10px !important;
 }

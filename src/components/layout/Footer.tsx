@@ -34,6 +34,9 @@ export default function Footer() {
                             {bank.bank} {bank.account} (예금주 {bank.holder})
                         </p>
                     </details>
+                    <div className={styles.cert}>
+                        <img src="/image/women-enterprise.svg" alt="여성기업 확인 기업" width={94} height={30} />
+                    </div>
                     <p className={styles.copyright}>© PIUM Design. All rights reserved.</p>
                 </div>
 
