@@ -21,7 +21,12 @@ export interface PortfolioItem {
     featured?: number;
     /** 메인 타일 크기: big = 2×2, wide = 가로 2칸, 없으면 기본 */
     tile?: 'big' | 'wide';
+    /** 기본 설명 대신 쓸 문구 (관리자에서 쓴 설명이 있으면 그쪽이 우선) */
+    description?: string;
 }
+
+/** 거래처를 통해 디자인만 맡은 간판·썬팅 작업의 설명 */
+const SIGN_MOCKUP_DESCRIPTION = '간판 · 썬팅 디자인 작업입니다. 이미지는 디자인 시안을 적용한 목업입니다.';
 
 export const allPortfolioItems: PortfolioItem[] = [
     {
@@ -2885,6 +2890,7 @@ export const allPortfolioItems: PortfolioItem[] = [
         isBest: false,
         isNew: false,
         category: 'sign',
+        description: SIGN_MOCKUP_DESCRIPTION,
     },
     {
         id: '214',
@@ -2902,6 +2908,7 @@ export const allPortfolioItems: PortfolioItem[] = [
         isBest: false,
         isNew: false,
         category: 'sign',
+        description: SIGN_MOCKUP_DESCRIPTION,
     },
     {
         id: '215',
@@ -2919,6 +2926,7 @@ export const allPortfolioItems: PortfolioItem[] = [
         isBest: false,
         isNew: false,
         category: 'sign',
+        description: SIGN_MOCKUP_DESCRIPTION,
     },
     {
         id: '216',
@@ -2936,6 +2944,7 @@ export const allPortfolioItems: PortfolioItem[] = [
         isBest: false,
         isNew: false,
         category: 'sign',
+        description: SIGN_MOCKUP_DESCRIPTION,
     },
     {
         id: '217',
@@ -2953,6 +2962,7 @@ export const allPortfolioItems: PortfolioItem[] = [
         isBest: false,
         isNew: false,
         category: 'sign',
+        description: SIGN_MOCKUP_DESCRIPTION,
     },
     {
         id: '218',
@@ -2970,6 +2980,7 @@ export const allPortfolioItems: PortfolioItem[] = [
         isBest: false,
         isNew: false,
         category: 'sign',
+        description: SIGN_MOCKUP_DESCRIPTION,
     },
     {
         id: '219',
@@ -2987,6 +2998,7 @@ export const allPortfolioItems: PortfolioItem[] = [
         isBest: false,
         isNew: false,
         category: 'sign',
+        description: SIGN_MOCKUP_DESCRIPTION,
     },
     {
         id: '220',
@@ -3004,6 +3016,7 @@ export const allPortfolioItems: PortfolioItem[] = [
         isBest: false,
         isNew: false,
         category: 'sign',
+        description: SIGN_MOCKUP_DESCRIPTION,
     },
     {
         id: '221',
@@ -3021,6 +3034,7 @@ export const allPortfolioItems: PortfolioItem[] = [
         isBest: false,
         isNew: false,
         category: 'sign',
+        description: SIGN_MOCKUP_DESCRIPTION,
     },
     {
         id: '222',
@@ -3038,6 +3052,7 @@ export const allPortfolioItems: PortfolioItem[] = [
         isBest: false,
         isNew: false,
         category: 'sign',
+        description: SIGN_MOCKUP_DESCRIPTION,
     },
     {
         id: '223',
@@ -3055,6 +3070,7 @@ export const allPortfolioItems: PortfolioItem[] = [
         isBest: false,
         isNew: false,
         category: 'sign',
+        description: SIGN_MOCKUP_DESCRIPTION,
     },
     {
         id: '224',
@@ -3072,6 +3088,7 @@ export const allPortfolioItems: PortfolioItem[] = [
         isBest: false,
         isNew: false,
         category: 'sign',
+        description: SIGN_MOCKUP_DESCRIPTION,
     },
     {
         id: '225',
@@ -3089,6 +3106,7 @@ export const allPortfolioItems: PortfolioItem[] = [
         isBest: false,
         isNew: false,
         category: 'sign',
+        description: SIGN_MOCKUP_DESCRIPTION,
     },
     {
         id: '226',
@@ -3106,6 +3124,7 @@ export const allPortfolioItems: PortfolioItem[] = [
         isBest: false,
         isNew: false,
         category: 'sign',
+        description: SIGN_MOCKUP_DESCRIPTION,
     },
     {
         id: '227',
@@ -3123,6 +3142,7 @@ export const allPortfolioItems: PortfolioItem[] = [
         isBest: false,
         isNew: false,
         category: 'sign',
+        description: SIGN_MOCKUP_DESCRIPTION,
     },
     {
         id: '228',
@@ -3140,6 +3160,7 @@ export const allPortfolioItems: PortfolioItem[] = [
         isBest: false,
         isNew: false,
         category: 'sign',
+        description: SIGN_MOCKUP_DESCRIPTION,
     },
     {
         id: '229',
@@ -3157,6 +3178,7 @@ export const allPortfolioItems: PortfolioItem[] = [
         isBest: false,
         isNew: false,
         category: 'sign',
+        description: SIGN_MOCKUP_DESCRIPTION,
     },
     {
         id: '230',
@@ -3174,6 +3196,7 @@ export const allPortfolioItems: PortfolioItem[] = [
         isBest: false,
         isNew: false,
         category: 'sign',
+        description: SIGN_MOCKUP_DESCRIPTION,
     },
     {
         id: '231',
@@ -3191,6 +3214,7 @@ export const allPortfolioItems: PortfolioItem[] = [
         isBest: false,
         isNew: false,
         category: 'sign',
+        description: SIGN_MOCKUP_DESCRIPTION,
     },
     {
         id: '232',
@@ -3208,6 +3232,7 @@ export const allPortfolioItems: PortfolioItem[] = [
         isBest: false,
         isNew: false,
         category: 'sign',
+        description: SIGN_MOCKUP_DESCRIPTION,
     },
     {
         id: '233',
@@ -3225,6 +3250,7 @@ export const allPortfolioItems: PortfolioItem[] = [
         isBest: false,
         isNew: false,
         category: 'sign',
+        description: SIGN_MOCKUP_DESCRIPTION,
     },
     {
         id: '234',
@@ -3242,6 +3268,7 @@ export const allPortfolioItems: PortfolioItem[] = [
         isBest: false,
         isNew: false,
         category: 'sign',
+        description: SIGN_MOCKUP_DESCRIPTION,
     },
     {
         id: '235',
@@ -3259,6 +3286,7 @@ export const allPortfolioItems: PortfolioItem[] = [
         isBest: false,
         isNew: false,
         category: 'sign',
+        description: SIGN_MOCKUP_DESCRIPTION,
     },
     {
         id: '236',
@@ -3276,6 +3304,7 @@ export const allPortfolioItems: PortfolioItem[] = [
         isBest: false,
         isNew: false,
         category: 'sign',
+        description: SIGN_MOCKUP_DESCRIPTION,
     },
 ];
 
@@ -3349,6 +3378,7 @@ export function getRelatedItems(item: PortfolioItem, limit = 4): PortfolioItem[]
 
 /** 기본 디자인 설명 (관리자에서 설명을 따로 쓰지 않은 작업) */
 export function defaultDescription(item: PortfolioItem): string {
+    if (item.description) return item.description;
     const who = item.client && item.client !== '샘플 디자인' ? `${item.client}의 ` : '';
     return `${who}${item.workType} 작업입니다. 기획부터 디자인, 인쇄·제작까지 피움디자인이 함께했습니다.`;
 }
