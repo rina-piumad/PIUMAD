@@ -8,6 +8,7 @@ import Link from 'next/link';
 import styles from './Header.module.css';
 import { siteInfo } from '@/data/siteInfo';
 import { mainNavigation } from './navigation';
+import NavLink from './NavLink';
 
 export default function Header() {
     const [open, setOpen] = useState(false);
@@ -27,7 +28,7 @@ export default function Header() {
                     <ul>
                         {mainNavigation.map((item) => (
                             <li key={item.href}>
-                                <Link href={item.href}>{item.label}</Link>
+                                <NavLink item={item} />
                             </li>
                         ))}
                     </ul>
@@ -64,9 +65,7 @@ export default function Header() {
                 }}
             >
                 {mainNavigation.map((item) => (
-                    <Link key={item.href} href={item.href}>
-                        {item.label}
-                    </Link>
+                    <NavLink key={item.href} item={item} />
                 ))}
                 <Link href="/#contact">견적 문의</Link>
                 <a href={`tel:${siteInfo.phone}`}>전화 {siteInfo.phone}</a>

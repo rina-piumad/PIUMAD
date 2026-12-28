@@ -1,519 +1,493 @@
-/* About Page Styles */
+/* About Page - 소개 페이지 */
 
-.container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 40px 24px 80px;
+.page {
+    font-family: var(--pium-sans);
+    color: var(--pium-ink);
+    background: var(--pium-paper);
+    line-height: 1.7;
+    word-break: keep-all;
+    overflow-wrap: break-word;
 }
 
-.pageHeader {
-    text-align: center;
-    padding: 60px 0 80px;
-    border-bottom: 1px solid var(--color-border);
-    margin-bottom: 60px;
-}
-
-.logoArea {
-    margin-bottom: 24px;
-}
-
-.logoImage {
-    width: 120px;
-    height: auto;
-}
-
-.pageTitle {
-    font-size: 42px;
-    font-weight: 700;
-    margin: 0 0 16px 0;
-    letter-spacing: 0.05em;
-}
-
-.pageSubtitle {
-    font-size: 18px;
-    color: var(--color-text-secondary);
-    margin: 0 0 16px 0;
-}
-
-.slogan {
-    font-size: 20px;
-    color: var(--pium-gold-text);
-    font-weight: 600;
+.page p,
+.page h1,
+.page h2,
+.page h3,
+.page ul,
+.page ol {
     margin: 0;
+    padding: 0;
 }
 
-/* 섹션 타이틀 */
-.sectionTitle {
-    font-size: 24px;
-    font-weight: 700;
-    margin: 0 0 32px 0;
-    text-align: center;
+.page ul,
+.page ol {
+    list-style: none;
 }
 
-/* 회사 연혁 섹션 */
-.historySection {
-    padding: 80px 0;
-    border-bottom: 1px solid var(--color-border);
-}
-
-.timeline {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-    max-width: 600px;
+.page .wrap {
+    max-width: var(--pium-wrap);
     margin: 0 auto;
+    padding: 0 28px;
 }
 
-.timelineItem {
-    display: flex;
-    gap: 24px;
-    align-items: flex-start;
+.section {
+    padding: 104px 0;
 }
 
-.timelineYear {
-    flex-shrink: 0;
-    width: 100px;
-    padding: 8px 16px;
-    background: var(--pium-navy);
-    color: white;
-    border-radius: 20px;
-    font-size: 14px;
-    font-weight: 600;
-    text-align: center;
-}
-
-.timelineContent {
-    flex: 1;
-    padding: 4px 0;
-}
-
-.timelineContent h3 {
-    font-size: 16px;
-    font-weight: 600;
-    margin: 0 0 8px 0;
-}
-
-.timelineContent p {
-    font-size: 14px;
-    color: var(--color-text-secondary);
-    margin: 0;
-    line-height: 1.6;
-}
-
-/* 주요 클라이언트 섹션 */
-.clientsSection {
-    padding: 80px 0;
-    border-bottom: 1px solid var(--color-border);
-}
-
-.clientsGrid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-}
-
-.clientCard {
-    text-align: center;
-    padding: 32px 24px;
+.cream {
     background: var(--pium-cream);
-    border-radius: 16px;
-    border: 1px solid var(--pium-line);
 }
 
-.clientIcon {
-    font-size: 48px;
-    display: block;
-    margin-bottom: 16px;
+.keep {
+    display: inline-block;
 }
 
-.clientCard h3 {
-    font-size: 16px;
-    font-weight: 600;
-    margin: 0 0 8px 0;
-    color: #333;
+.h2 {
+    font-family: var(--pium-serif);
+    font-weight: 700;
+    font-size: clamp(27px, 3.2vw, 40px);
+    line-height: 1.35;
+    letter-spacing: -0.02em;
 }
 
-.clientCard p {
-    font-size: 14px;
-    color: var(--color-text-secondary);
-    margin: 0;
+/* ----- 1. 메인 소개 ----- */
+.hero {
+    background: var(--pium-cream);
+    padding: 80px 0 88px;
 }
 
-/* 소개 섹션 */
-.introSection {
+.heroGrid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 60px;
+    gap: 64px;
     align-items: center;
-    padding: 60px 0;
-    border-bottom: 1px solid var(--color-border);
 }
 
-.introContent {
-    padding-right: 20px;
-}
-
-.introContent .sectionTitle {
-    text-align: left;
-}
-
-.introText {
-    font-size: 16px;
-    line-height: 1.8;
-    color: var(--color-text-secondary);
-    margin: 0 0 20px 0;
-}
-
-.introText strong {
-    color: var(--color-text);
-    font-weight: 600;
-}
-
-.introImage {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.statsCard {
-    display: flex;
-    gap: 32px;
-    padding: 40px;
-    background: var(--pium-navy);
-    border-radius: 20px;
-    color: white;
-}
-
-.statItem {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-}
-
-.statNumber {
-    font-size: 36px;
+.brand {
     font-weight: 700;
+    font-size: 17px;
+    color: var(--pium-gold-text);
 }
 
-.statLabel {
-    font-size: 14px;
-    opacity: 0.9;
+.h1 {
+    font-family: var(--pium-serif);
+    font-weight: 700;
+    font-size: clamp(33px, 4.3vw, 54px);
+    line-height: 1.32;
+    letter-spacing: -0.03em;
 }
 
-.heroImage {
+.page .h1 {
+    margin: 14px 0 28px;
+}
+
+.heroLead {
+    font-size: 19px;
+    font-weight: 600;
+    max-width: 30em;
+}
+
+.page .heroText {
+    margin-top: 16px;
+    font-size: 17px;
+    color: #4C5165;
+    max-width: 33em;
+}
+
+.heroImages {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.heroImages img {
+    display: block;
     width: 100%;
-    height: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+.heroImages .heroMain {
+    grid-column: 1 / -1;
+    aspect-ratio: 16 / 10;
+}
+
+/* ----- 2. 서비스 분야: 위 2칸, 아래 3칸 ----- */
+.services {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 24px;
+}
+
+.page .services {
+    margin-top: 44px;
+}
+
+.service {
+    grid-column: span 2;
+    background: #fff;
+    border: 1px solid var(--pium-line);
+    border-radius: var(--pium-radius);
+    overflow: hidden;
+}
+
+.service:nth-child(-n + 2) {
+    grid-column: span 3;
+}
+
+.service img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
 }
 
-/* 핵심 가치 섹션 */
-.valuesSection {
-    padding: 80px 0;
-    border-bottom: 1px solid var(--color-border);
+.service:nth-child(-n + 2) img {
+    aspect-ratio: 16 / 9;
 }
 
-.valuesGrid {
+.serviceBody {
+    padding: 24px 26px 28px;
+}
+
+.serviceBody h3 {
+    font-size: 21px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.page .serviceBody p {
+    margin-top: 6px;
+    font-size: 16px;
+    color: #4C5165;
+}
+
+.serviceBody p span {
+    white-space: pre-wrap;
+}
+
+/* ----- 3. 작업 방식 ----- */
+.approach {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+    align-items: center;
 }
 
-.valueCard {
-    text-align: center;
-    padding: 32px 20px;
-    background: #FAFAFA;
-    border-radius: 16px;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.valueCard:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-}
-
-.valueIcon {
-    font-size: 40px;
+.approachImage {
     display: block;
-    margin-bottom: 16px;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--pium-radius);
 }
 
-.valueCard h3 {
+.page .points {
+    margin: 32px 0 28px;
+    border-top: 1px solid #D9CDB4;
+}
+
+.points li {
+    padding: 15px 0;
+    border-bottom: 1px solid #D9CDB4;
     font-size: 18px;
     font-weight: 600;
-    margin: 0 0 12px 0;
 }
 
-.valueCard p {
-    font-size: 14px;
-    color: var(--color-text-secondary);
-    margin: 0;
-    line-height: 1.6;
+.text {
+    font-size: 17px;
+    color: #4C5165;
 }
 
-/* 프로세스 섹션 */
-.processSection {
-    padding: 80px 0;
-    border-bottom: 1px solid var(--color-border);
-}
-
-.processSteps {
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    gap: 16px;
-}
-
-.processStep {
-    flex: 1;
-    max-width: 200px;
-    text-align: center;
-    padding: 24px 16px;
-}
-
-.stepNumber {
-    display: inline-block;
-    width: 48px;
-    height: 48px;
-    line-height: 48px;
-    background: var(--pium-navy);
-    color: white;
-    border-radius: 50%;
-    font-size: 16px;
+.text strong {
+    color: var(--pium-ink);
     font-weight: 700;
-    margin-bottom: 16px;
 }
 
-.processStep h3 {
-    font-size: 16px;
-    font-weight: 600;
-    margin: 0 0 12px 0;
-}
-
-.processStep p {
-    font-size: 13px;
-    color: var(--color-text-secondary);
-    margin: 0;
-    line-height: 1.6;
-}
-
-.processArrow {
-    font-size: 24px;
-    color: #CCC;
-    padding-top: 36px;
-}
-
-/* 서비스 분야 섹션 */
-.servicesSection {
-    padding: 80px 0;
-    border-bottom: 1px solid var(--color-border);
-}
-
-.servicesGrid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 16px;
-}
-
-.serviceItem {
+/* 여성기업 확인 */
+.cert {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 12px;
-    padding: 24px 16px;
-    background: #FAFAFA;
-    border-radius: 12px;
-    font-size: 14px;
-    font-weight: 500;
-    text-align: center;
-    transition: background 0.2s ease;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 16px 32px;
+    margin-top: 72px;
+    padding: 28px 24px;
+    background: #fff;
+    border: 1px solid var(--pium-line);
+    border-radius: var(--pium-radius);
 }
 
-.serviceItem:hover {
-    background: #F0F0F0;
+.cert img {
+    width: auto;
+    height: 50px;
 }
 
-.serviceIcon {
-    font-size: 32px;
+.certText {
+    font-size: 17px;
+    font-weight: 600;
 }
 
-/* 연락처 섹션 */
-.contactSection {
-    padding: 80px 0;
-    border-bottom: 1px solid var(--color-border);
+.certPeriod {
+    font-size: 15px;
+    color: var(--pium-mute);
 }
 
-.contactInfo {
+/* ----- 4. 제작 과정 ----- */
+.steps {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
+    gap: 32px;
 }
 
-.contactItem {
-    display: flex;
-    align-items: flex-start;
-    gap: 16px;
-    padding: 24px;
-    background: #FAFAFA;
-    border-radius: 12px;
+.page .steps {
+    margin-top: 48px;
 }
 
-.contactIcon {
-    font-size: 28px;
+.step {
+    border-top: 2px solid var(--pium-navy);
+    padding-top: 22px;
 }
 
-.contactItem h4 {
-    font-size: 14px;
-    font-weight: 600;
-    margin: 0 0 8px 0;
-}
-
-.contactItem p,
-.contactItem a {
-    font-size: 14px;
-    color: var(--color-text-secondary);
-    margin: 0;
-    text-decoration: none;
-}
-
-.contactItem a:hover {
-    color: var(--pium-gold-text);
-}
-
-/* CTA 섹션 */
-.ctaSection {
-    text-align: center;
-    padding: 80px 40px;
-    background: var(--pium-navy);
-    border-radius: 24px;
-    margin-top: 60px;
-    color: white;
-}
-
-.ctaSection h2 {
-    font-size: 28px;
+.stepNo {
+    display: block;
+    font-family: var(--pium-serif);
+    font-size: 30px;
     font-weight: 700;
-    margin: 0 0 12px 0;
+    line-height: 1.2;
+    color: var(--pium-gold-text);
+    margin-bottom: 18px;
 }
 
-.ctaSection p {
+.step h3 {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.page .step p {
+    margin-top: 10px;
     font-size: 16px;
-    opacity: 0.9;
-    margin: 0 0 32px 0;
+    color: #4C5165;
 }
 
-.ctaButtons {
+.page .step .stepNote {
+    font-size: 15px;
+    color: var(--pium-mute);
+}
+
+/* ----- 5. 문의 ----- */
+.contact {
+    background: var(--pium-navy);
+    color: #fff;
+    padding: 96px 0;
+    text-align: center;
+}
+
+/* 바로 아래 푸터(짙은 네이비)와 구분 */
+.contact {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.page .contact p {
+    max-width: 34em;
+    margin: 22px auto 0;
+    font-size: 17px;
+    color: rgba(255, 255, 255, 0.8);
+    text-wrap: balance;
+}
+
+.page .contact p + p {
+    margin-top: 8px;
+}
+
+.buttons {
     display: flex;
     justify-content: center;
-    gap: 16px;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 40px;
 }
 
-.ctaButtonPrimary {
+.btnGhost,
+.btnKakao {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 16px 32px;
-    background: #FEE500;
-    color: #3C1E1E;
-    border-radius: 12px;
-    font-size: 16px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: transform 0.2s ease;
+    justify-content: center;
+    min-height: 56px;
+    padding: 0 32px;
+    border-radius: 999px;
+    border: 1.5px solid transparent;
+    font-size: 17px;
+    font-weight: 700;
+    transition: background 0.2s, border-color 0.2s;
 }
 
-.ctaButtonPrimary:hover {
-    transform: scale(1.05);
+.btnGhost {
+    border-color: rgba(234, 217, 182, 0.5);
+    color: var(--pium-gold-soft);
 }
 
-.ctaButtonSecondary {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 16px 32px;
-    background: rgba(255, 255, 255, 0.2);
-    color: white;
-    border-radius: 12px;
-    font-size: 16px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: background 0.2s ease;
+.btnGhost:hover {
+    border-color: var(--pium-gold-soft);
+    background: rgba(234, 217, 182, 0.1);
 }
 
-.ctaButtonSecondary:hover {
-    background: rgba(255, 255, 255, 0.3);
+.btnKakao {
+    background: var(--pium-kakao);
+    color: var(--pium-kakao-ink);
 }
 
-/* 반응형 */
+.btnKakao:hover {
+    background: #FFEC3D;
+}
+
+.page a:focus-visible {
+    outline: 2px solid var(--pium-gold);
+    outline-offset: 3px;
+}
+
+/* ----- 태블릿 ----- */
 @media (max-width: 1024px) {
-    .valuesGrid {
-        grid-template-columns: repeat(2, 1fr);
+    .section {
+        padding: 84px 0;
     }
 
-    .processSteps {
-        flex-wrap: wrap;
-    }
-
-    .processArrow {
-        display: none;
-    }
-
-    .processStep {
-        flex: 0 0 calc(50% - 8px);
-        max-width: none;
-    }
-
-    .servicesGrid {
-        grid-template-columns: repeat(4, 1fr);
-    }
-
-    .contactInfo {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 768px) {
-    .container {
-        padding: 24px 16px 60px;
-    }
-
-    .pageHeader {
-        padding: 40px 0 60px;
-    }
-
-    .pageTitle {
-        font-size: 32px;
-    }
-
-    .introSection {
-        grid-template-columns: 1fr;
+    .heroGrid,
+    .approach {
         gap: 40px;
     }
 
-    .introContent {
-        padding-right: 0;
-    }
-
-    .valuesGrid,
-    .contactInfo {
-        grid-template-columns: 1fr;
-    }
-
-    .processStep {
-        flex: 0 0 100%;
-    }
-
-    .servicesGrid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .ctaButtons {
-        flex-direction: column;
+    .steps {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px 32px;
     }
 }
-/* 좁은 화면에서 주요 클라이언트 카드가 가로로 넘치지 않게 */
+
+/* ----- 모바일 ----- */
 @media (max-width: 768px) {
-    .clientsGrid {
+    .page .wrap {
+        padding: 0 20px;
+    }
+
+    .section {
+        padding: 64px 0;
+    }
+
+    .hero {
+        padding: 44px 0 56px;
+    }
+
+    .heroGrid,
+    .approach {
         grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .heroLead {
+        font-size: 18px;
+    }
+
+    .page .heroText,
+    .text,
+    .page .contact p {
+        font-size: 16px;
+    }
+
+    .heroImages {
+        gap: 10px;
+    }
+
+    .page .services {
+        margin-top: 28px;
+    }
+
+    .services {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .service,
+    .service:nth-child(-n + 2) {
+        grid-column: auto;
+    }
+
+    .service img,
+    .service:nth-child(-n + 2) img {
+        aspect-ratio: 16 / 10;
+    }
+
+    .serviceBody {
+        padding: 18px 20px 22px;
+    }
+
+    .serviceBody h3 {
+        font-size: 19px;
+    }
+
+    .approachImage {
+        aspect-ratio: 4 / 3;
+    }
+
+    .page .points {
+        margin-top: 24px;
+    }
+
+    .points li {
+        font-size: 17px;
+        padding: 13px 0;
+    }
+
+    .cert {
+        margin-top: 48px;
+        text-align: center;
+    }
+
+    .certText {
+        font-size: 16px;
+    }
+
+    /* 제작 과정: 세로 한 줄, 번호를 왼쪽에 */
+    .page .steps {
+        margin-top: 28px;
+    }
+
+    .steps {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .step {
+        display: grid;
+        grid-template-columns: 48px 1fr;
+        border-top: 1px solid var(--pium-line);
+        padding: 24px 0;
+    }
+
+    .step:first-child {
+        border-top: 2px solid var(--pium-navy);
+    }
+
+    .stepNo {
+        font-size: 24px;
+        margin: 0;
+    }
+
+    .step h3 {
+        font-size: 19px;
+    }
+
+    .page .step p {
+        margin-top: 6px;
+    }
+
+    .contact {
+        padding: 68px 0;
+    }
+
+    .buttons {
+        flex-direction: column;
+        margin-top: 32px;
     }
 }

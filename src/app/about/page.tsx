@@ -1,274 +1,214 @@
 // About Page
-// 회사 소개 페이지 - PIUM 디자인
-
-'use client';
+// 소개 페이지: 메인 소개 → 서비스 분야 → 작업 방식 → 제작 과정 → 문의
+// 사진은 포트폴리오에 있는 실제 작업만 쓴다.
 
 import Link from 'next/link';
 import { Layout } from '@/components/layout';
+import ThumbImage from '@/components/ui/ThumbImage';
 import { siteInfo } from '@/data/siteInfo';
 import styles from './page.module.css';
 
+const services = [
+    {
+        title: '브랜드 디자인',
+        items: ['로고', '명함', '봉투', '스티커'],
+        image: '/portfolio/명함/대진공인중개사사무소 명함.jpg',
+        alt: '대진공인중개사사무소 명함',
+    },
+    {
+        title: '홍보·편집 디자인',
+        items: ['리플렛', '브로슈어', '포스터', '카탈로그', '책자'],
+        image: '/portfolio/리플렛/봉담읍둘레길 스토리 발굴/봉담읍둘레길 스토리 발굴.jpg',
+        alt: '봉담읍둘레길 스토리 발굴 리플렛',
+    },
+    {
+        title: '행사·매장 홍보물',
+        items: ['현수막', '배너', '안내판', '간판 디자인'],
+        image: '/portfolio/인스타작업/제4회-봉담읍-주민총회-가로등배너.jpg',
+        alt: '제4회 봉담읍 주민총회 가로등배너',
+    },
+    {
+        title: '패키지 디자인',
+        items: ['제품 박스', '라벨', '슬리브', '쇼핑백'],
+        image: '/portfolio/패키지/산양유 초유 단백질/산양유초유.jpg',
+        alt: '산양유 초유 단백질 패키지',
+    },
+    {
+        title: '디지털 디자인',
+        items: ['카드뉴스', 'SNS 홍보 이미지', '온라인 배너'],
+        image: '/portfolio/카드뉴스/청담미한의원/청담미한의원.jpg',
+        alt: '청담미한의원 카드뉴스',
+    },
+];
+
+const steps = [
+    {
+        title: '상담 및 견적',
+        text: '제작 목적과 품목, 사이즈, 수량, 희망 일정을 확인하고 작업 범위와 견적을 안내합니다.',
+    },
+    {
+        title: '자료 확인 및 디자인',
+        text: '보내주신 문구와 사진, 로고를 확인하고 내용과 용도에 맞춰 시안을 제작합니다.',
+    },
+    {
+        title: '수정 및 최종 확인',
+        text: '의견을 반영해 디자인을 다듬고, 인쇄 전 문구와 연락처, 규격 등을 함께 확인합니다.',
+    },
+    {
+        title: '제작 및 전달',
+        text: '확정된 시안으로 인쇄를 진행하고 완성된 제작물을 전달합니다.',
+        note: '디자인 파일의 제공 범위는 상담 시 안내합니다.',
+    },
+];
+
 export default function AboutPage() {
+    const { womenEnterprise } = siteInfo;
+
     return (
         <Layout>
-            <div className={styles.container}>
-                {/* 페이지 헤더 */}
-                <section className={styles.pageHeader}>
-                    <div className={styles.logoArea}>
-                        <img
-                            src="/image/pium-logo.png"
-                            alt="PIUM Design Logo"
-                            className={styles.logoImage}
-                            onError={(e) => {
-                                (e.target as HTMLImageElement).style.display = 'none';
-                            }}
-                        />
+            <div className={styles.page}>
+                {/* 1. 메인 소개 */}
+                <section className={styles.hero}>
+                    <div className={`${styles.wrap} ${styles.heroGrid}`}>
+                        <div>
+                            <p className={styles.brand}>피움디자인</p>
+                            <h1 className={styles.h1}>
+                                생각을 디자인으로,
+                                <br />
+                                디자인을 인쇄물로.
+                            </h1>
+                            <p className={styles.heroLead}>
+                                ‘꽃을 피우다’에서 시작한 피움디자인은 고객의 생각과 이야기가 알맞은 모습으로 피어날 수 있도록
+                                함께합니다.
+                            </p>
+                            <p className={styles.heroText}>
+                                브랜드의 첫인상을 만드는 로고와 명함부터 행사를 알리는 홍보물, 제품의 가치를 담는 패키지까지.
+                                사용 목적과 전달할 내용을 살펴 디자인하고, 인쇄 제작과 납품까지 꼼꼼하게 챙깁니다.
+                            </p>
+                        </div>
+                        <div className={styles.heroImages}>
+                            <ThumbImage
+                                eager
+                                className={styles.heroMain}
+                                src="/portfolio/리플렛/포슬린아트전2026/포슬린아트전2026.jpg"
+                                alt="마틸다포슬린 회원전 2026 리플렛"
+                            />
+                            <ThumbImage
+                                eager
+                                src="/portfolio/인스타작업/미미아이래쉬-스킨-명함.jpg"
+                                alt="미미아이래쉬&스킨 명함"
+                            />
+                            <ThumbImage
+                                eager
+                                src="/portfolio/패키지/젖산마그네슘/젖산마그네슘.jpg"
+                                alt="천상비기 젖산마그네슘 패키지"
+                            />
+                        </div>
                     </div>
-                    <h1 className={styles.pageTitle}>PIUM DESIGN</h1>
-                    <p className={styles.pageSubtitle}>피움디자인</p>
-                    <p className={styles.slogan}>고객의 일을 정성스럽게</p>
                 </section>
 
-                {/* 회사 소개 섹션 */}
-                <section className={styles.introSection}>
-                    <div className={styles.introContent}>
-                        <h2 className={styles.sectionTitle}>피움디자인을 소개합니다</h2>
-                        <p className={styles.introText}>
-                            <strong>PIUM(피움)</strong>은 &quot;꽃이 피다&quot;의 순우리말에서 영감을 받아,
-                            고객의 브랜드가 아름답게 피어나도록 돕는 디자인 에이전시입니다.
+                {/* 2. 서비스 분야 */}
+                <section className={styles.section}>
+                    <div className={styles.wrap}>
+                        <h2 className={styles.h2}>피움디자인이 하는 일</h2>
+                        <ul className={styles.services}>
+                            {services.map((s) => (
+                                <li key={s.title} className={styles.service}>
+                                    <ThumbImage src={s.image} alt={s.alt} />
+                                    <div className={styles.serviceBody}>
+                                        <h3>{s.title}</h3>
+                                        <p>
+                                            {s.items.map((item, i) => (
+                                                <span key={item}>
+                                                    {item}
+                                                    {i < s.items.length - 1 && ','}{' '}
+                                                </span>
+                                            ))}
+                                        </p>
+                                    </div>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </section>
+
+                {/* 3. 작업 방식 */}
+                <section className={`${styles.section} ${styles.cream}`}>
+                    <div className={styles.wrap}>
+                        <div className={styles.approach}>
+                            <ThumbImage
+                                className={styles.approachImage}
+                                src="/portfolio/카탈로그/청년1939소책자/청년1939소책자.jpg"
+                                alt="청년정책발굴단 성과공유회 소책자"
+                            />
+                            <div>
+                                <h2 className={styles.h2}>
+                                    보기 좋은 디자인에,
+                                    <br />
+                                    쓰임을 더합니다.
+                                </h2>
+                                <ul className={styles.points}>
+                                    <li>전달할 정보가 잘 읽히는 구성,</li>
+                                    <li>브랜드와 행사에 어울리는 색감,</li>
+                                    <li>실제 제작에 맞는 규격과 마감까지 함께 고민합니다.</li>
+                                </ul>
+                                <p className={styles.text}>
+                                    디자인은 직접 작업하고, 인쇄는 품목에 맞는 전문 제작처와 협업합니다. 상담부터 시안 수정, 제작
+                                    확인과 납품까지 <strong>한 담당자가 이어서 진행합니다.</strong>
+                                </p>
+                            </div>
+                        </div>
+
+                        {/* 여성기업 확인 */}
+                        <div className={styles.cert}>
+                            <img src="/image/women-enterprise.svg" alt="여성기업 마크" width={155} height={50} />
+                            <div>
+                                <p className={styles.certText}>피움디자인은 여성기업 확인을 받은 기업입니다.</p>
+                                <p className={styles.certPeriod}>
+                                    확인서 유효기간 {womenEnterprise.validFrom} ~ {womenEnterprise.validTo}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                {/* 4. 제작 과정 */}
+                <section className={styles.section}>
+                    <div className={styles.wrap}>
+                        <h2 className={styles.h2}>작업은 이렇게 진행됩니다.</h2>
+                        <ol className={styles.steps}>
+                            {steps.map((s, i) => (
+                                <li key={s.title} className={styles.step}>
+                                    <span className={styles.stepNo}>{String(i + 1).padStart(2, '0')}</span>
+                                    <div>
+                                        <h3>{s.title}</h3>
+                                        <p>{s.text}</p>
+                                        {s.note && <p className={styles.stepNote}>{s.note}</p>}
+                                    </div>
+                                </li>
+                            ))}
+                        </ol>
+                    </div>
+                </section>
+
+                {/* 5. 문의 */}
+                <section className={styles.contact}>
+                    <div className={styles.wrap}>
+                        <h2 className={styles.h2}>
+                            아직 구체적인 계획이 <span className={styles.keep}>없어도 괜찮습니다.</span>
+                        </h2>
+                        <p>
+                            무엇을 만들어야 할지, 어떤 크기와 형태가 좋을지 고민된다면 사용 목적부터 알려주세요.
                         </p>
-                        <p className={styles.introText}>
-                            로고 디자인부터 간판, 명함, 리플렛, 브로슈어, 배너까지
-                            다양한 인쇄물과 디지털 디자인을 전문으로 합니다.
-                        </p>
-                        <p className={styles.introText}>
-                            <strong>&quot;디자인 잘해요 피움&quot;</strong> - 고객과의 소통을 최우선으로 생각하며,
-                            친절하고 전문적인 서비스를 제공합니다.
-                        </p>
-                    </div>
-                    <div className={styles.introImage}>
-                        <div className={styles.statsCard}>
-                            <div className={styles.statItem}>
-                                <span className={styles.statNumber}>2022~</span>
-                                <span className={styles.statLabel}>화성에서 시작</span>
-                            </div>
-                            <div className={styles.statItem}>
-                                <span className={styles.statNumber}>1–2일</span>
-                                <span className={styles.statLabel}>첫 시안 전달</span>
-                            </div>
+                        <p>작은 아이디어가 필요한 인쇄물로 완성될 때까지, 피움디자인이 함께하겠습니다.</p>
+                        <div className={styles.buttons}>
+                            <Link href="/portfolio" className={styles.btnGhost}>
+                                포트폴리오 보기
+                            </Link>
+                            <a href={siteInfo.kakao} className={styles.btnKakao} target="_blank" rel="noopener noreferrer">
+                                카카오톡 제작 문의
+                            </a>
                         </div>
-                    </div>
-                </section>
-
-                {/* 회사 연혁 섹션 */}
-                <section className={styles.historySection}>
-                    <h2 className={styles.sectionTitle}>회사 연혁</h2>
-                    <div className={styles.timeline}>
-                        <div className={styles.timelineItem}>
-                            <span className={styles.timelineYear}>2022.02</span>
-                            <div className={styles.timelineContent}>
-                                <h3>피움디자인 창업</h3>
-                                <p>디자인 에이전시로 첫 발을 내딛다</p>
-                            </div>
-                        </div>
-                        <div className={styles.timelineItem}>
-                            <span className={styles.timelineYear}>2022 ~</span>
-                            <div className={styles.timelineContent}>
-                                <h3>다양한 클라이언트와 협업</h3>
-                                <p>관공서, 문화원, 중소기업 등 다양한 분야의 디자인 프로젝트 수행</p>
-                            </div>
-                        </div>
-                        <div className={styles.timelineItem}>
-                            <span className={styles.timelineYear}>현재</span>
-                            <div className={styles.timelineContent}>
-                                <h3>다양한 분야의 작업을 꾸준히 이어가는 중</h3>
-                                <p>꾸준한 성장과 고객 만족으로 신뢰를 쌓아가는 중</p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                {/* 주요 클라이언트 섹션 */}
-                <section className={styles.clientsSection}>
-                    <h2 className={styles.sectionTitle}>주요 클라이언트</h2>
-                    <div className={styles.clientsGrid}>
-                        <div className={styles.clientCard}>
-                            <span className={styles.clientIcon}>🏛️</span>
-                            <h3>서울특별시 금천구</h3>
-                            <p>시흥 5동 주민자치회</p>
-                        </div>
-                        <div className={styles.clientCard}>
-                            <span className={styles.clientIcon}>🎭</span>
-                            <h3>화성문화원</h3>
-                            <p>문화 홍보물 디자인</p>
-                        </div>
-                        <div className={styles.clientCard}>
-                            <span className={styles.clientIcon}>🎪</span>
-                            <h3>봉담읍 문화원</h3>
-                            <p>지역 문화 행사 디자인</p>
-                        </div>
-                    </div>
-                </section>
-
-                {/* 핵심 가치 섹션 */}
-                <section className={styles.valuesSection}>
-                    <h2 className={styles.sectionTitle}>핵심 가치</h2>
-                    <div className={styles.valuesGrid}>
-                        <div className={styles.valueCard}>
-                            <span className={styles.valueIcon}>🎨</span>
-                            <h3>디자인 퀄리티</h3>
-                            <p>트렌디하면서도 실용적인 디자인으로 고객의 브랜드 가치를 높입니다.</p>
-                        </div>
-                        <div className={styles.valueCard}>
-                            <span className={styles.valueIcon}>💬</span>
-                            <h3>소통</h3>
-                            <p>고객과의 긴밀한 소통을 통해 원하는 결과물을 정확히 구현합니다.</p>
-                        </div>
-                        <div className={styles.valueCard}>
-                            <span className={styles.valueIcon}>⏱️</span>
-                            <h3>빠른 작업</h3>
-                            <p>효율적인 프로세스로 빠르고 정확한 납품을 약속드립니다.</p>
-                        </div>
-                        <div className={styles.valueCard}>
-                            <span className={styles.valueIcon}>🌷</span>
-                            <h3>정성</h3>
-                            <p>고객의 일을 내 일처럼 정성스럽게 작업합니다.</p>
-                        </div>
-                    </div>
-                </section>
-
-                {/* 작업 프로세스 섹션 */}
-                <section className={styles.processSection}>
-                    <h2 className={styles.sectionTitle}>작업 프로세스</h2>
-                    <div className={styles.processSteps}>
-                        <div className={styles.processStep}>
-                            <span className={styles.stepNumber}>01</span>
-                            <h3>상담 & 견적</h3>
-                            <p>카카오톡, 전화·문자로 상담 후 정확한 견적을 안내드립니다.</p>
-                        </div>
-                        <div className={styles.processArrow}>→</div>
-                        <div className={styles.processStep}>
-                            <span className={styles.stepNumber}>02</span>
-                            <h3>시안 제작</h3>
-                            <p>결제 완료 후 1~2일 내 시안을 제작하여 전달드립니다.</p>
-                        </div>
-                        <div className={styles.processArrow}>→</div>
-                        <div className={styles.processStep}>
-                            <span className={styles.stepNumber}>03</span>
-                            <h3>수정 & 확정</h3>
-                            <p>확정하실 때까지 횟수 제한 없이 수정합니다.</p>
-                        </div>
-                        <div className={styles.processArrow}>→</div>
-                        <div className={styles.processStep}>
-                            <span className={styles.stepNumber}>04</span>
-                            <h3>최종 납품</h3>
-                            <p>최종 확정 후 원본 파일을 전달드립니다.</p>
-                        </div>
-                    </div>
-                </section>
-
-                {/* 서비스 분야 섹션 */}
-                <section className={styles.servicesSection}>
-                    <h2 className={styles.sectionTitle}>서비스 분야</h2>
-                    <div className={styles.servicesGrid}>
-                        <div className={styles.serviceItem}>
-                            <span className={styles.serviceIcon}>✨</span>
-                            <span>로고 디자인</span>
-                        </div>
-                        <div className={styles.serviceItem}>
-                            <span className={styles.serviceIcon}>🏪</span>
-                            <span>간판 디자인</span>
-                        </div>
-                        <div className={styles.serviceItem}>
-                            <span className={styles.serviceIcon}>📇</span>
-                            <span>명함</span>
-                        </div>
-                        <div className={styles.serviceItem}>
-                            <span className={styles.serviceIcon}>📄</span>
-                            <span>리플렛 / 브로슈어</span>
-                        </div>
-                        <div className={styles.serviceItem}>
-                            <span className={styles.serviceIcon}>🚩</span>
-                            <span>배너 / 현수막</span>
-                        </div>
-                        <div className={styles.serviceItem}>
-                            <span className={styles.serviceIcon}>📖</span>
-                            <span>카탈로그 / 책자</span>
-                        </div>
-                        <div className={styles.serviceItem}>
-                            <span className={styles.serviceIcon}>🖼️</span>
-                            <span>포스터</span>
-                        </div>
-                        <div className={styles.serviceItem}>
-                            <span className={styles.serviceIcon}>📱</span>
-                            <span>카드뉴스 / SNS</span>
-                        </div>
-                        <div className={styles.serviceItem}>
-                            <span className={styles.serviceIcon}>🎁</span>
-                            <span>판촉물 / 기념품</span>
-                        </div>
-                        <div className={styles.serviceItem}>
-                            <span className={styles.serviceIcon}>✉️</span>
-                            <span>봉투 / 스티커</span>
-                        </div>
-                    </div>
-                </section>
-
-                {/* 연락처 섹션 */}
-                <section className={styles.contactSection}>
-                    <h2 className={styles.sectionTitle}>문의하기</h2>
-                    <div className={styles.contactInfo}>
-                        <div className={styles.contactItem}>
-                            <span className={styles.contactIcon}>💬</span>
-                            <div>
-                                <h4>카카오톡 상담</h4>
-                                <a href={siteInfo.kakao} target="_blank" rel="noopener noreferrer">카카오톡 채널로 문의</a>
-                            </div>
-                        </div>
-                        <div className={styles.contactItem}>
-                            <span className={styles.contactIcon}>📞</span>
-                            <div>
-                                <h4>전화 / 문자</h4>
-                                <a href={`tel:${siteInfo.phone}`}>{siteInfo.phone}</a>
-                            </div>
-                        </div>
-                        <div className={styles.contactItem}>
-                            <span className={styles.contactIcon}>📧</span>
-                            <div>
-                                <h4>이메일</h4>
-                                <a href={`mailto:${siteInfo.email}`}>{siteInfo.email}</a>
-                            </div>
-                        </div>
-                        <div className={styles.contactItem}>
-                            <span className={styles.contactIcon}>📸</span>
-                            <div>
-                                <h4>인스타그램</h4>
-                                <a href={siteInfo.instagram} target="_blank" rel="noopener noreferrer">
-                                    {siteInfo.instagramHandle}
-                                </a>
-                            </div>
-                        </div>
-                        <div className={styles.contactItem}>
-                            <span className={styles.contactIcon}>⏰</span>
-                            <div>
-                                <h4>운영시간</h4>
-                                <p>{siteInfo.hours}</p>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                {/* CTA 섹션 */}
-                <section className={styles.ctaSection}>
-                    <h2>프로젝트를 시작해 보세요</h2>
-                    <p>편하게 문의 주시면 친절히 상담해 드리겠습니다.</p>
-                    <div className={styles.ctaButtons}>
-                        <Link href="/portfolio" className={styles.ctaButtonSecondary}>
-                            포트폴리오 보기
-                        </Link>
-                        <a href={siteInfo.kakao} className={styles.ctaButtonPrimary} target="_blank" rel="noopener noreferrer">
-                            카카오톡 상담
-                        </a>
                     </div>
                 </section>
             </div>

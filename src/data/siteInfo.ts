@@ -8,6 +8,7 @@ export const siteInfo = {
     phone: '010-6314-1261',
     email: 'pium0711@naver.com',
     kakao: 'https://pf.kakao.com/_PrxjdG',
+    store: 'https://smartstore.naver.com/piumdesign',
     instagram: 'https://www.instagram.com/pium.design/',
     instagramHandle: '@pium.design',
     hours: '평일 09:00–18:00 (점심 12–13시, 주말·공휴일 휴무)',
@@ -17,6 +18,11 @@ export const siteInfo = {
         businessNumber: '278-75-00348',
         address: '경기도 화성시 장조4로13',
         telecom: '2023-경기화성',
+    },
+    // 여성기업 확인서 유효기간. 갱신하면 여기만 고치고, 만료되면 푸터·소개 페이지의 마크를 내린다
+    womenEnterprise: {
+        validFrom: '2025.08.14',
+        validTo: '2028.08.13',
     },
     bankInfo: {
         bank: '기업은행',

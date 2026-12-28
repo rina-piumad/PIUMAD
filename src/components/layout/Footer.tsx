@@ -5,6 +5,7 @@ import Link from 'next/link';
 import styles from './Footer.module.css';
 import { siteInfo } from '@/data/siteInfo';
 import { footerNavigation } from './navigation';
+import NavLink from './NavLink';
 
 export default function Footer() {
     const { businessInfo: b, bankInfo: bank } = siteInfo;
@@ -42,9 +43,7 @@ export default function Footer() {
 
                 <nav aria-label="푸터 메뉴" className={styles.nav}>
                     {footerNavigation.map((item) => (
-                        <Link key={item.href} href={item.href}>
-                            {item.label}
-                        </Link>
+                        <NavLink key={item.href} item={item} />
                     ))}
                     <a href={siteInfo.instagram} target="_blank" rel="noopener noreferrer">
                         Instagram
