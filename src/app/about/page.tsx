@@ -12,8 +12,8 @@ const services = [
     {
         title: '브랜드 디자인',
         items: ['로고', '명함', '봉투', '스티커'],
-        image: '/portfolio/명함/대진공인중개사사무소 명함.jpg',
-        alt: '대진공인중개사사무소 명함',
+        image: '/portfolio/LOGO/로고작업모음.jpg',
+        alt: '미앤미, 라움뮤직, 하이얀코리아, 코스모스인셀덤 로고',
     },
     {
         title: '홍보·편집 디자인',
