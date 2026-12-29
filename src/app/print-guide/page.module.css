@@ -14,11 +14,12 @@
 }
 
 .engTitle {
-    font-size: 14px;
+    font-size: 18px;
+    line-height: 1.4;
     color: #999;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    margin-bottom: 10px;
+    margin-bottom: 4px;
     display: block;
 }
 
