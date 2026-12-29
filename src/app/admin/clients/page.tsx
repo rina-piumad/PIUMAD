@@ -28,7 +28,7 @@ export default async function AdminClientsPage({ searchParams }: { searchParams:
     return (
         <Shell active="/admin/clients">
             <p className={styles.lead}>
-                메인 페이지 서비스 아래 &lsquo;함께한 고객사&rsquo;에 회색 단색으로 나옵니다. 흰 배경은 자동으로 지우니, 배경이 흰색이거나 투명한 로고 파일을 올려 주세요. 등록된 로고가 없으면 이 구역은 사이트에 보이지 않습니다.
+                메인 페이지 서비스 아래 &lsquo;함께한 기관·업체&rsquo;에 기본 로고 뒤로 이어서 이름과 함께 나옵니다. 흰 배경은 자동으로 지우니, 배경이 흰색이거나 투명한 로고 파일을 올려 주세요. 기본 로고와 기관 이름은 코드(src/data/clients.ts)에 있어 여기에는 보이지 않습니다.
             </p>
             {!configured && <StoreMissing />}
             <Saved show={!!saved && !!SAVED[saved]}>{saved ? SAVED[saved] : ''}</Saved>
