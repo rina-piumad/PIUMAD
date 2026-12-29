@@ -1514,11 +1514,11 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '91',
         title: '퓨벨 제품 홍보 전단',
-        thumbnail: '/portfolio/전단지/퓨벨/퓨벨.jpg',
+        thumbnail: '/portfolio/전단지/퓨벨/퓨벨-전체.jpg',
         images: [
-            '/portfolio/전단지/퓨벨/퓨벨.jpg',
-            '/portfolio/전단지/퓨벨/퓨벨1.jpg',
-            '/portfolio/전단지/퓨벨/퓨벨2.jpg',
+            '/portfolio/전단지/퓨벨/퓨벨-전체.jpg',
+            '/portfolio/전단지/퓨벨/퓨벨1-전체.jpg',
+            '/portfolio/전단지/퓨벨/퓨벨2-전체.jpg',
         ],
         workType: '전단지 디자인',
         client: '퓨벨(PUBELL)',
@@ -1531,9 +1531,10 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '92',
         title: '2025 전주기전대학 취업박람회 포스터',
-        thumbnail: '/portfolio/전단지/전주기전대학취업박람회/전주기전대학취업박람회.jpg',
+        thumbnail: '/portfolio/전단지/전주기전대학취업박람회/전주기전대학취업박람회-벽목업.jpg',
         images: [
-            '/portfolio/전단지/전주기전대학취업박람회/전주기전대학취업박람회.jpg',
+            '/portfolio/전단지/전주기전대학취업박람회/전주기전대학취업박람회-벽목업.jpg',
+            '/portfolio/전단지/전주기전대학취업박람회/전주기전대학취업박람회-전체.jpg',
         ],
         workType: '포스터 디자인',
         client: '전주기전대학',
@@ -1546,9 +1547,10 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '93',
         title: '전북 에듀테크 역량강화 프로그램 포스터',
-        thumbnail: '/portfolio/전단지/전북에듀테크/전북에듀테크 공개용.jpg',
+        thumbnail: '/portfolio/전단지/전북에듀테크/전북에듀테크-벽목업.jpg',
         images: [
-            '/portfolio/전단지/전북에듀테크/전북에듀테크 공개용.jpg',
+            '/portfolio/전단지/전북에듀테크/전북에듀테크-벽목업.jpg',
+            '/portfolio/전단지/전북에듀테크/전북에듀테크-전체.jpg',
         ],
         workType: '포스터 디자인',
         client: '전주교육대학교 미래교육지원센터',
@@ -1561,9 +1563,10 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '94',
         title: '제11회 삼봉삼담축제 포스터',
-        thumbnail: '/portfolio/전단지/삼봉삼담축제/삼봉삼담축제.jpg',
+        thumbnail: '/portfolio/전단지/삼봉삼담축제/삼봉삼담축제-벽목업.jpg',
         images: [
-            '/portfolio/전단지/삼봉삼담축제/삼봉삼담축제.jpg',
+            '/portfolio/전단지/삼봉삼담축제/삼봉삼담축제-벽목업.jpg',
+            '/portfolio/전단지/삼봉삼담축제/삼봉삼담축제-전체.jpg',
         ],
         workType: '포스터 디자인',
         client: '봉담읍 주민자치회',
@@ -1576,9 +1579,10 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '95',
         title: '짚불맥주 신메뉴 포스터',
-        thumbnail: '/portfolio/전단지/짚불맥주/짚불맥주 공개용.jpg',
+        thumbnail: '/portfolio/전단지/짚불맥주/짚불맥주-벽목업.jpg',
         images: [
-            '/portfolio/전단지/짚불맥주/짚불맥주 공개용.jpg',
+            '/portfolio/전단지/짚불맥주/짚불맥주-벽목업.jpg',
+            '/portfolio/전단지/짚불맥주/짚불맥주-전체.jpg',
         ],
         workType: '포스터 디자인',
         client: '짚불맥주',
@@ -1591,9 +1595,10 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '96',
         title: '시제품 제작 지원 공고 포스터',
-        thumbnail: '/portfolio/전단지/시제품제작지원/시제품제작지원.jpg',
+        thumbnail: '/portfolio/전단지/시제품제작지원/시제품제작지원-벽목업.jpg',
         images: [
-            '/portfolio/전단지/시제품제작지원/시제품제작지원.jpg',
+            '/portfolio/전단지/시제품제작지원/시제품제작지원-벽목업.jpg',
+            '/portfolio/전단지/시제품제작지원/시제품제작지원-전체.jpg',
         ],
         workType: '포스터 디자인',
         client: '한국산업단지공단',
@@ -1606,9 +1611,10 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '97',
         title: '용안생태습지 지방정원 이름 공모 포스터',
-        thumbnail: '/portfolio/전단지/용안생태습지/용안생태습지.jpg',
+        thumbnail: '/portfolio/전단지/용안생태습지/용안생태습지-벽목업.jpg',
         images: [
-            '/portfolio/전단지/용안생태습지/용안생태습지.jpg',
+            '/portfolio/전단지/용안생태습지/용안생태습지-벽목업.jpg',
+            '/portfolio/전단지/용안생태습지/용안생태습지-전체.jpg',
         ],
         workType: '포스터 디자인',
         client: '용안생태습지',
@@ -1621,9 +1627,10 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '98',
         title: '헤이골프 아카데미 포스터',
-        thumbnail: '/portfolio/전단지/헤이골프/헤이골프.jpg',
+        thumbnail: '/portfolio/전단지/헤이골프/헤이골프-벽목업.jpg',
         images: [
-            '/portfolio/전단지/헤이골프/헤이골프.jpg',
+            '/portfolio/전단지/헤이골프/헤이골프-벽목업.jpg',
+            '/portfolio/전단지/헤이골프/헤이골프-전체.jpg',
         ],
         workType: '포스터 디자인',
         client: '헤이골프 아카데미',
@@ -1636,10 +1643,10 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '99',
         title: '늘솜푸드 홍보 전단',
-        thumbnail: '/portfolio/전단지/늘솜푸드/늘솜푸드.jpg',
+        thumbnail: '/portfolio/전단지/늘솜푸드/늘솜푸드-전체.jpg',
         images: [
-            '/portfolio/전단지/늘솜푸드/늘솜푸드.jpg',
-            '/portfolio/전단지/늘솜푸드/늘솜푸드1 공개용.jpg',
+            '/portfolio/전단지/늘솜푸드/늘솜푸드-전체.jpg',
+            '/portfolio/전단지/늘솜푸드/늘솜푸드1-전체.jpg',
         ],
         workType: '전단지 디자인',
         client: '늘솜푸드',
@@ -1652,10 +1659,10 @@ export const allPortfolioItems: PortfolioItem[] = [
     {
         id: '100',
         title: '봉담 주말직거래장터 스탬프 카드',
-        thumbnail: '/portfolio/전단지/봉담직거래장터/봉담직거래장터.jpg',
+        thumbnail: '/portfolio/전단지/봉담직거래장터/봉담직거래장터-전체.jpg',
         images: [
-            '/portfolio/전단지/봉담직거래장터/봉담직거래장터.jpg',
-            '/portfolio/전단지/봉담직거래장터/봉담직거래장터1.jpg',
+            '/portfolio/전단지/봉담직거래장터/봉담직거래장터-전체.jpg',
+            '/portfolio/전단지/봉담직거래장터/봉담직거래장터1-전체.jpg',
         ],
         workType: '스탬프 카드 디자인',
         client: '봉담읍 주민자치회',
