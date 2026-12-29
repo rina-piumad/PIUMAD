@@ -10,7 +10,7 @@ export default function ProcessSteps() {
             <div className={styles.secHead}>
                 <div>
                     <span className={styles.eyebrow}>Process</span>
-                    <h2 className={styles.h2}>상담부터 납품까지, 네 단계</h2>
+                    <h2 className={styles.h2}>상담부터 납품까지, 4단계</h2>
                 </div>
                 <p className={styles.lead}>시안 수정은 확정하실 때까지 횟수 제한 없이 진행합니다.</p>
             </div>
