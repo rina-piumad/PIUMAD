@@ -384,7 +384,9 @@ export default function PortfolioDetail({ id, description }: { id: string; descr
                     <div className={styles.relatedGrid}>
                         {relatedItems.map((item) => (
                             <Link key={item.id} href={`/portfolio/${item.id}`} className={styles.relatedCard}>
-                                <ThumbImage src={item.thumbnail} alt={`${item.title} - ${item.workType}`} className={styles.relatedImage} />
+                                <span className={styles.relatedFrame}>
+                                    <ThumbImage fit src={item.thumbnail} alt={`${item.title} - ${item.workType}`} className={styles.relatedImage} />
+                                </span>
                                 <p className={styles.relatedCardTitle}>{item.title}</p>
                                 <p className={styles.relatedCardMeta}>{item.client}</p>
                             </Link>

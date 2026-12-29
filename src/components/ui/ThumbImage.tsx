@@ -8,6 +8,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { thumbSrc } from './thumbSrc';
+import styles from './ThumbImage.module.css';
 
 export { thumbSrc };
 
@@ -17,9 +18,11 @@ interface ThumbImageProps {
     className?: string;
     /** 첫 화면에 바로 보이는 이미지만 true (기본: 스크롤해서 보일 때 로딩) */
     eager?: boolean;
+    /** 자르지 않고 전체를 보여 줌 (남는 자리는 흐린 같은 이미지로 채움) */
+    fit?: boolean;
 }
 
-export default function ThumbImage({ src, alt, className, eager = false }: ThumbImageProps) {
+export default function ThumbImage({ src, alt, className, eager = false, fit = false }: ThumbImageProps) {
     const thumb = thumbSrc(src);
     const [failedThumb, setFailedThumb] = useState<string | null>(null);
     const imgRef = useRef<HTMLImageElement>(null);
@@ -38,17 +41,25 @@ export default function ThumbImage({ src, alt, className, eager = false }: Thumb
         };
     }, [thumb, useOriginal]);
 
-    return (
+    const image = (
         <img
             ref={imgRef}
             src={current}
             alt={alt}
-            className={className}
+            className={fit ? `${styles.fit} ${className ?? ''}` : className}
             loading={eager ? 'eager' : 'lazy'}
             decoding="async"
             onError={() => {
                 if (!useOriginal) setFailedThumb(thumb);
             }}
         />
+    );
+    if (!fit) return image;
+
+    return (
+        <>
+            <img src={current} alt="" aria-hidden="true" className={styles.backdrop} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+            {image}
+        </>
     );
 }

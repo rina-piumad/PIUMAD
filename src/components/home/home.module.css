@@ -291,13 +291,13 @@
 .work {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    grid-auto-rows: 280px;
     gap: 16px;
     grid-auto-flow: dense;
 }
 
 .tile {
     position: relative;
+    aspect-ratio: 1;
     border-radius: var(--pium-radius);
     overflow: hidden;
     background: var(--pium-cream);
@@ -309,20 +309,15 @@
     grid-row: span 2;
 }
 
-.tileWide {
-    grid-column: span 2;
-}
-
-.tile img {
+.tileImg {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
     transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.tile:hover img,
-.tile:focus-visible img {
+.tile:hover .tileImg,
+.tile:focus-visible .tileImg {
     transform: scale(1.05);
 }
 
@@ -891,11 +886,11 @@
 
     .work {
         grid-template-columns: repeat(3, 1fr);
-        grid-auto-rows: 240px;
     }
 
-    .tileWide {
-        grid-column: span 1;
+    /* 3열에서는 마지막 줄이 비지 않게 12건까지 */
+    .tile:nth-child(n + 13) {
+        display: none;
     }
 
     .clientGrid {
@@ -989,12 +984,11 @@
 
     .work {
         grid-template-columns: 1fr 1fr;
-        grid-auto-rows: 170px;
         gap: 10px;
     }
 
-    .tileWide {
-        grid-column: span 2;
+    .tile:nth-child(n + 13) {
+        display: block;
     }
 
     .tileInfo {
@@ -1092,7 +1086,7 @@
 /* 움직임 줄이기: 흐름 띠·확대·떠오름 모두 끔 */
 @media (prefers-reduced-motion: reduce) {
     .btn,
-    .tile img,
+    .tileImg,
     .tileInfo,
     .svcList a,
     .chip {
@@ -1100,8 +1094,8 @@
     }
 
     .btn:hover,
-    .tile:hover img,
-    .tile:focus-visible img {
+    .tile:hover .tileImg,
+    .tile:focus-visible .tileImg {
         transform: none;
     }
 }

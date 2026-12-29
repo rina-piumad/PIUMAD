@@ -57,6 +57,7 @@ function CatalogCard({ item, index, showBest = false }: { item: CatalogItem, ind
         <Link href={`/portfolio/${item.id}`} className={styles.portfolioCard} style={{ display: 'block', textDecoration: 'none', color: 'inherit' }}>
             <div className={styles.imageWrapper}>
                 <ThumbImage
+                    fit
                     src={images[currentImageIndex]}
                     alt={`${item.title} - ${item.workType}`}
                     className={styles.cardImage}

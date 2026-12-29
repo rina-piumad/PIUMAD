@@ -16,12 +16,13 @@ import styles from './home.module.css';
 
 type Filter = 'all' | CategoryGroupId;
 
-// 전체 보기 13건(4열 기준 5줄), 묶음 보기 7건(2줄)이면 칸이 빈틈없이 찬다
-const ALL_COUNT = 13;
-const GROUP_COUNT = 7;
+// 칸은 모두 정사각형(작업 이미지가 대부분 정사각형이라 잘리지 않는다).
+// 전체 보기 14건(4열 기준 5줄), 묶음 보기 8건(2줄)이면 칸이 빈틈없이 찬다
+const ALL_COUNT = 14;
+const GROUP_COUNT = 8;
 // 한 분야를 몰아서 올려도 메인이 골고루 보이게, 전체 보기는 분야마다 최근 3건까지만
 const MAX_PER_GROUP = 3;
-const ALL_SIZES: Record<number, 'big' | 'wide'> = { 0: 'big', 7: 'big', 9: 'wide' };
+const ALL_BIG = [0, 7];
 
 const works = getItemsByUpload().map((item) => ({
     item,
@@ -80,13 +81,10 @@ export default function WorkGrid() {
 
             <div className={styles.work}>
                 {list.map(({ item, tag }, i) => {
-                    // 전체 보기는 자리별 타일 크기, 묶음 보기는 첫 타일만 가로 2칸
-                    const size =
-                        filter === 'all' ? ALL_SIZES[i] : i === 0 && list.length > 2 ? 'wide' : undefined;
-                    const sizeClass = size === 'big' ? styles.tileBig : size === 'wide' ? styles.tileWide : '';
+                    const sizeClass = filter === 'all' && ALL_BIG.includes(i) ? styles.tileBig : '';
                     return (
                         <Link key={item.id} href={`/portfolio/${item.id}`} className={`${styles.tile} ${sizeClass}`}>
-                            <ThumbImage src={item.thumbnail} alt={`${item.title} - ${item.workType} (${item.client})`} />
+                            <ThumbImage fit className={styles.tileImg} src={item.thumbnail} alt={`${item.title} - ${item.workType} (${item.client})`} />
                             <span className={styles.tileTag}>{tag}</span>
                             <span className={styles.tileInfo}>
                                 <span>
