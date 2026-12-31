@@ -52,7 +52,7 @@ export default async function Home() {
                                 <br />
                                 필요하신가요?
                             </h2>
-                            <p className={styles.lead}>품목만 골라 보내주세요. 카카오톡으로 바로 견적을 안내해 드립니다.</p>
+                            <p className={styles.lead}>쓰시던 명함·전단지 사진을 보내 주세요. 카카오톡 채널에서 무료로 봐 드리고 견적까지 안내해 드립니다.</p>
                             <dl>
                                 <dt>전화</dt>
                                 <dd>
